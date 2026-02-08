@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Sheet 5 – Probability Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="tutorial-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code&display=swap"
+        rel="stylesheet">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+
+<body>
+    <div class="scroll-progress"></div>
+    <div class="container tutorial-page">
+        <header class="tutorial-header">
+            <a href="index.html" class="back-btn">← Back to Portal</a>
+            <div class="tutorial-title-section">
+                <h1>Tutorial Sheet 5</h1>
+                <h2>Joint Distributions & Correlation</h2>
+                <p class="tutorial-subtitle">15 Problems Solved</p>
+            </div>
+        </header>
+
+        <div class="note-box professor-note">
+            <div class="note-icon">👨‍🏫</div>
+            <div class="note-content">
+                <h3>Professor's Note</h3>
+                <p>Welcome to Tutorial 5! Here, we move beyond single variables to analyze
+                    <strong>relationships</strong> between two random variables. Pay close attention to double integrals
+                    for joint PDFs and summation for joint PMFs. Covariance and Correlation are key metrics you must
+                    master.</p>
+            </div>
+        </div>
+
+        <div class="questions-list">
+            <!-- QUESTION 1 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q1</span>
+                    <div class="question-text">
+                        <h3>Drive-in and Walk-in Facilities</h3>
+                        <p>X and Y are proportions of time drive-in and walk-in facilities are in use. Joint density:
+                            \[ f(x,y) = \begin{cases} \frac{2}{5}(2x+3y) & 0 \le x,y \le 1 \\ 0 & \text{otherwise}
+                            \end{cases} \]
+                            Find \( P((X,Y) \in A) \) where \( A = \{(x,y) \mid 0 \le x \le 1/2, 1/4 \le y \le 1/2\} \).
+                        </p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="concept">Concept</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Set up a double integral with limits \( x \in [0, 1/2] \) and \( y \in [1/4, 1/2] \).</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="concept">
+                            <h4>📚 Concepts Used</h4>
+                            <div class="formula-box">\[ P((X,Y) \in A) = \iint_A f(x,y) \, dx \, dy \]</div>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <p>Integrating over the region:</p>
+                            <p>\[ \int_{1/4}^{1/2} \int_0^{1/2} \frac{2}{5}(2x+3y) \, dx \, dy \]</p>
+                            <p>Inner integral w.r.t. \( x \):</p>
+                            <p>\[ \frac{2}{5} [x^2 + 3xy]_0^{1/2} = \frac{2}{5}(1/4 + 3y/2) = \frac{1+6y}{10} \]</p>
+                            <p>Outer integral w.r.t. \( y \):</p>
+                            <p>\[ \int_{1/4}^{1/2} \frac{1+6y}{10} \, dy = \frac{1}{10} [y + 3y^2]_{1/4}^{1/2} \]</p>
+                            <p>\[ = \frac{1}{10} [(1/2 + 3/4) - (1/4 + 3/16)] = \frac{1}{10} [5/4 - 7/16] \]</p>
+                            <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                <strong>Final Answer: 13/160 = 0.08125</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 2 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q2</span>
+                    <div class="question-text">
+                        <h3>Marginal PDFs</h3>
+                        <p>Find the marginal PDFs for random variables X and Y for the density function in Problem 1.
+                        </p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Integrate out the "other" variable over its entire range (0 to 1).</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <p><strong>Marginal of X:</strong></p>
+                            <p>\[ g(x) = \int_0^1 f(x,y) \, dy = \int_0^1 \frac{2}{5}(2x+3y) \, dy = \frac{2}{5}[2xy +
+                                \frac{3y^2}{2}]_0^1 = \frac{4x+3}{5} \]</p>
+                            <p><strong>Marginal of Y:</strong></p>
+                            <p>\[ h(y) = \int_0^1 f(x,y) \, dx = \int_0^1 \frac{2}{5}(2x+3y) \, dx = \frac{2}{5}[x^2 +
+                                3xy]_0^1 = \frac{2(1+3y)}{5} \]</p>
+                            <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                <strong>Range: \( 0 \le x,y \le 1 \).</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 3 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q3</span>
+                    <div class="question-text">
+                        <h3>Selecting Ballpoint Pens</h3>
+                        <p>3 Blue, 2 Red, 3 Green pens. Select 2 at random. X = number of Blue, Y = number of Red. Find
+                            (a) Joint PMF, (b) \( P(X+Y \le 1) \).</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Use combination formula \(\binom{n}{r}\). Total ways = \(\binom{8}{2} = 28\).</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <p><strong>(a) Joint PMF Table:</strong></p>
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <th>(x,y)</th>
+                                    <th>Ways</th>
+                                    <th>P(X=x, Y=y)</th>
+                                </tr>
+                                <tr>
+                                    <td>(0,0)</td>
+                                    <td>\(\binom{3}{0}\binom{2}{0}\binom{3}{2}=3\)</td>
+                                    <td>3/28</td>
+                                </tr>
+                                <tr>
+                                    <td>(1,0)</td>
+                                    <td>\(\binom{3}{1}\binom{2}{0}\binom{3}{1}=9\)</td>
+                                    <td>9/28</td>
+                                </tr>
+                                <tr>
+                                    <td>(2,0)</td>
+                                    <td>\(\binom{3}{2}\binom{2}{0}\binom{3}{0}=3\)</td>
+                                    <td>3/28</td>
+                                </tr>
+                                <tr>
+                                    <td>(0,1)</td>
+                                    <td>\(\binom{3}{0}\binom{2}{1}\binom{3}{1}=6\)</td>
+                                    <td>6/28</td>
+                                </tr>
+                                <tr>
+                                    <td>(1,1)</td>
+                                    <td>\(\binom{3}{1}\binom{2}{1}\binom{3}{0}=6\)</td>
+                                    <td>6/28</td>
+                                </tr>
+                                <tr>
+                                    <td>(0,2)</td>
+                                    <td>\(\binom{3}{0}\binom{2}{2}\binom{3}{0}=1\)</td>
+                                    <td>1/28</td>
+                                </tr>
+                            </table>
+                            <p><strong>(b) \( P(X+Y \le 1) \):</strong></p>
+                            <p>\[ P = f(0,0) + f(1,0) + f(0,1) = \frac{3+9+6}{28} = \frac{18}{28} = \frac{9}{14} \]</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 4 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q4</span>
+                    <div class="question-text">
+                        <h3>Conditional Distribution</h3>
+                        <p>In Problem 3, find the conditional distribution of X given Y=1. Calculate \( P(X=0 \mid Y=1)
+                            \).</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Divide the joint probabilities by the marginal total \( P(Y=1) \).</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <p>\[ P(Y=1) = f(0,1) + f(1,1) = 6/28 + 6/28 = 12/28 = 3/7 \]</p>
+                            <p>Conditional distribution of X for \( Y=1 \):</p>
+                            <ul>
+                                <li>\( P(X=0 \mid Y=1) = \frac{6/28}{12/28} = 1/2 \)</li>
+                                <li>\( P(X=1 \mid Y=1) = \frac{6/28}{12/28} = 1/2 \)</li>
+                            </ul>
+                            <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                <strong>Final Answer: 1/2</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 5 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q5</span>
+                    <div class="question-text">
+                        <h3>Expectation of XY</h3>
+                        <p>Determine \( E[XY] \) for the pens selection problem in Problem 3.</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Only the term where both \( x,y > 0 \) contributes to the sum.</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <p>\[ E[XY] = \sum_x \sum_y xy \cdot f(x,y) \]</p>
+                            <p>The only non-zero term is \( (1 \times 1) \times f(1,1) \):</p>
+                            <p>\[ E[XY] = 1 \times 1 \times \frac{6}{28} = \frac{3}{14} \]</p>
+                            <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                <strong>Final Answer: 3/14 \(\approx 0.214\)</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 6 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q6</span>
+                    <div class="question-text">
+                        <h3>Covariance Calculation</h3>
+                        <p>Calculate the covariance \( Cov(X,Y) \) for the pens selection problem.</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Use formula: \( Cov(X,Y) = E[XY] - E[X]E[Y] \).</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <p>1. Find \( E[X] \): \( 1(\frac{9+6}{28}) + 2(\frac{3}{28}) = \frac{15+6}{28} =
+                                \frac{3}{4} \)</p>
+                            <p>2. Find \( E[Y] \): \( 1(\frac{12}{28}) + 2(\frac{1}{28}) = \frac{14}{28} = \frac{1}{2}
+                                \)</p>
+                            <p>3. \( Cov(X,Y) = \frac{3}{14} - (\frac{3}{4} \times \frac{1}{2}) = \frac{3}{14} -
+                                \frac{3}{8} \)</p>
+                            <p>\[ Cov(X,Y) = \frac{12 - 21}{56} = -9/56 \]</p>
+                            <div class="formula-box" style="background: #dcdcfc; border-color: #8686ef;">
+                                <strong>Answer: -9/56. Negative covariance suggests an inverse relationship.</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 7 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q7</span>
+                    <div class="question-text">
+                        <h3>Correlation Coefficient</h3>
+                        <p>Determine the correlation coefficient \(\rho_{XY}\) for the pens selection problem.</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Divide covariance by the product of standard deviations.</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <p>1. \( Var(X) = E[X^2] - (E[X])^2 = 27/28 - 9/16 = 45/112 \)</p>
+                            <p>2. \( Var(Y) = E[Y^2] - (E[Y])^2 = 4/7 - 1/4 = 9/28 \)</p>
+                            <p>3. \( \rho = \frac{-9/56}{\sqrt{45/112 \times 9/28}} = -1/\sqrt{5} \)</p>
+                            <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                <strong>Final Answer: -0.447</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 8 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q8</span>
+                    <div class="question-text">
+                        <h3>Atomic Spectrum Shift</h3>
+                        <p>Joint density: \( f(x,y) = 10xy^2, 0 < x < y < 1 \). (a) Find marginals and \( f(y|x) \). (b)
+                                \( P(Y> 1/2 \mid X = 0.25) \).</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Watch the limits! \( y \) goes from \( x \) to 1, and \( x \) goes from 0 to \( y \).</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <p><strong>(a) Densities:</strong></p>
+                            <p>\( g(x) = \int_x^1 10xy^2 \, dy = \frac{10}{3}x(1-x^3) \)</p>
+                            <p>\( h(y) = \int_0^y 10xy^2 \, dx = 5y^4 \)</p>
+                            <p>\( f(y|x) = \frac{3y^2}{1-x^3} \)</p>
+                            <p><strong>(b) Probability:</strong></p>
+                            <p>\( P(Y > 1/2 \mid X=0.25) = \int_{1/2}^1 \frac{3y^2}{1-(1/4)^3} \, dy = 8/9 \)</p>
+                            <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                <strong>Answer: 8/9</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 9 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q9</span>
+                    <div class="question-text">
+                        <h3>Independence Verification</h3>
+                        <p>\( f(x,y) = \frac{x(1+3y^2)}{4}, 0 < x < 2, 0 < y < 1 \). Find \( f(x|y) \) and evaluate \(
+                                P(1/4 < X < 1/2 \mid Y=1/3) \).</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Notice that the PDF can be factored into \( (x/2) \cdot ((1+3y^2)/2) \).</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <p>The variables are independent because \( f(x,y) = g(x)h(y) \).</p>
+                            <p>\( f(x|y) = g(x) = x/2 \)</p>
+                            <p>\[ P(1/4 < X < 1/2)=\int_{1/4}^{1/2} x/2 \, dx=[x^2/4]_{1/4}^{1/2}=3/64 \]</p>
+                                    <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                        <strong>Answer: 3/64 \(\approx 0.0469\)</strong>
+                                    </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 10 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q10</span>
+                    <div class="question-text">
+                        <h3>Dependent Boundaries</h3>
+                        <p>\( f(x,y) = 6x, 0 < x < 1, 0 < y < 1-x \). Prove/Disprove independence.</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Look at the range. Does the range of Y depend on X?</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <p>Verification:</p>
+                            <p>1. The range is triangular (\( y < 1-x \)).</p>
+                                    <p>2. For independence, the domain MUST be a rectangle.</p>
+                                    <p>3. Calculated Marginals: \( g(x) = 6x(1-x) \) and \( h(y) = 3(1-y)^2 \).</p>
+                                    <p>4. \( g(x)h(y) \neq f(x,y) \).</p>
+                                    <div class="formula-box" style="background: #fcdcdc; border-color: #ef8686;">
+                                        <strong>Result: Disproved. They are Dependent.</strong>
+                                    </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 11 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q11</span>
+                    <div class="question-text">
+                        <h3>Male and Female Runners</h3>
+                        <p>\( f(x,y) = 8xy, 0 < y < x < 1 \). Find the covariance of X and Y.</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Use \( Cov(X,Y) = E[XY] - E[X]E[Y] \). Integrate carefully over the triangle.</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <ul>
+                                <li>\( E[X] = \int_0^1 \int_0^x 8x^2y \, dy \, dx = 4/5 \)</li>
+                                <li>\( E[Y] = \int_0^1 \int_y^1 8xy^2 \, dx \, dy = 8/15 \)</li>
+                                <li>\( E[XY] = \int_0^1 \int_0^x 8x^2y^2 \, dy \, dx = 4/9 \)</li>
+                            </ul>
+                            <p>\[ Cov(X,Y) = 4/9 - (4/5 \times 8/15) = 4/225 \]</p>
+                            <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                <strong>Answer: 4/225 \(\approx 0.0178\)</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 12 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q12</span>
+                    <div class="question-text">
+                        <h3>Correlation of Runners</h3>
+                        <p>Find the correlation coefficient for the runners in Problem 11.</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>You need \( E[X^2] \) and \( E[Y^2] \) to find variances.</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <ul>
+                                <li>\( Var(X) = 2/3 - (4/5)^2 = 2/75 \)</li>
+                                <li>\( Var(Y) = 1/3 - (8/15)^2 = 11/225 \)</li>
+                            </ul>
+                            <p>\[ \rho = \frac{4/225}{\sqrt{2/75 \times 11/225}} = 4/\sqrt{66} \approx 0.492 \]</p>
+                            <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                <strong>Answer: 0.492</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 13 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q13</span>
+                    <div class="question-text">
+                        <h3>Uniform Triangular Distribution</h3>
+                        <p>\( f(x,y) = 2, 0 < x < y < 1 \). Determine the correlation coefficient.</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>The total area is 1/2, so height \( C=2 \) is correct. The variables are dependent.</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <p>Calculation yields:</p>
+                            <ul>
+                                <li>\( E[X] = 1/3, Var(X) = 1/18 \)</li>
+                                <li>\( E[Y] = 2/3, Var(Y) = 1/18 \)</li>
+                                <li>\( Cov(X,Y) = 1/36 \)</li>
+                            </ul>
+                            <p>\[ \rho = \frac{1/36}{\sqrt{1/18 \times 1/18}} = 1/2 = 0.5 \]</p>
+                            <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                <strong>Answer: 0.5</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 14 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q14</span>
+                    <div class="question-text">
+                        <h3>Power Failure Statistics</h3>
+                        <p>Probabilities for 0, 1, 2, or 3 failures are 0.4, 0.3, 0.2, 0.1. Find mean and variance.</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Purely discrete PMF. Sum \( x \cdot P(x) \) and \( x^2 \cdot P(x) \).</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <p>Mean: \( 0(0.4) + 1(0.3) + 2(0.2) + 3(0.1) = 1.0 \)</p>
+                            <p>\( E[X^2] \): \( 0(0.4) + 1(0.3) + 4(0.2) + 9(0.1) = 2.0 \)</p>
+                            <p>Variance: \( 2.0 - 1.0^2 = 1.0 \)</p>
+                            <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                <strong>Mean = 1.0, Variance = 1.0</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 15 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q15</span>
+                    <div class="question-text">
+                        <h3>Airplane Takeoff Clearance</h3>
+                        <p>\( Y = 3X - 2 \), where \( X \) has density \( f(x) = \frac{1}{4} e^{-x/4}, x > 0 \). Find
+                            mean and variance of Y.</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="concept">Concept</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Identify X as an exponential distribution with parameter \(\lambda = 1/4\).</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="concept">
+                            <h4>📚 Concepts Used</h4>
+                            <div class="formula-box">\[ E[aX+b] = aE[X]+b \]</div>
+                            <div class="formula-box">\[ Var(aX+b) = a^2Var(X) \]</div>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <p>1. For \( X \sim Expo(1/4) \): \( E[X] = 4 \), \( Var(X) = 16 \).</p>
+                            <p>2. \( E[Y] = 3(4) - 2 = 10 \).</p>
+                            <p>3. \( Var(Y) = 3^2 \times 16 = 144 \).</p>
+                            <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                <strong>Mean = 10, Variance = 144</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer" style="margin-top: 4rem;">
+            <p>Probability Portal – Mathematics-I (CDA101)</p>
+            <p class="footer-note">Complete Tutorial Sheet 5 Solution Set</p>
+            <a href="index.html" class="back-btn" style="margin-top: 1rem;">← Back to Portal</a>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

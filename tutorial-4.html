@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Sheet 4 – Probability Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="tutorial-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code&display=swap"
+        rel="stylesheet">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+
+<body>
+    <div class="scroll-progress"></div>
+    <div class="container tutorial-page">
+        <header class="tutorial-header">
+            <a href="index.html" class="back-btn">← Back to Portal</a>
+            <div class="tutorial-title-section">
+                <h1>Tutorial Sheet 4</h1>
+                <h2>Normal & Exponential Distributions</h2>
+                <p class="tutorial-subtitle">15 Problems Solved</p>
+            </div>
+        </header>
+
+        <div class="note-box professor-note">
+            <div class="note-icon">👨‍🏫</div>
+            <div class="note-content">
+                <h3>Professor's Note</h3>
+                <p>Tutorial 4 focuses on the two most important continuous distributions in engineering: the
+                    <strong>Normal Distribution</strong> (Gaussian) and the <strong>Exponential Distribution</strong>.
+                    Master the use of Z-tables and the memoryless property—they are guaranteed exam topics.</p>
+            </div>
+        </div>
+
+        <div class="questions-list">
+            <!-- QUESTION 1 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q1</span>
+                    <div class="question-text">
+                        <h3>Battery Life Probability</h3>
+                        <p>A certain type of storage battery lasts, on average, 3.0 years with a standard deviation of
+                            0.5 year. Assuming normal distribution, find the probability that a given battery will last
+                            less than 2.3 years.</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="concept">Concept</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                            <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <ul>
+                                <li>Identify mean \(\mu\) and standard deviation \(\sigma\).</li>
+                                <li>Convert the value 2.3 to a Standard Normal Z-score.</li>
+                                <li>Use the formula: \(Z = \frac{X - \mu}{\sigma}\).</li>
+                            </ul>
+                        </div>
+                        <div class="tab-content" data-tab-content="concept">
+                            <h4>📚 Concepts Used</h4>
+                            <div class="concept-box">
+                                <h5>Standardization</h5>
+                                <p>To find probabilities for any normal distribution \(N(\mu, \sigma^2)\), we convert it
+                                    to the Standard Normal Distribution \(Z \sim N(0, 1)\).</p>
+                                <div class="formula-box">\(Z = \frac{X - \mu}{\sigma}\)</div>
+                            </div>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <div class="solution-step">
+                                <h5>1. Parameters</h5>
+                                <p>\(\mu = 3.0\), \(\sigma = 0.5\), \(X = 2.3\)</p>
+                            </div>
+                            <div class="solution-step">
+                                <h5>2. Z-score Calculation</h5>
+                                <div class="formula-box">\(Z = \frac{2.3 - 3.0}{0.5} = \frac{-0.7}{0.5} = -1.4\)</div>
+                            </div>
+                            <div class="solution-step">
+                                <h5>3. Probability Finding</h5>
+                                <p>We need \(P(X < 2.3)=P(Z < -1.4)\).</p>
+                                        <p>Using symmetry: \(P(Z < -1.4)=1 - \Phi(1.4)\).</p>
+                                                <p>From Z-table, \(\Phi(1.4) \approx 0.9192\).</p>
+                                                <div class="formula-box">\(P = 1 - 0.9192 = 0.0808\)</div>
+                            </div>
+                            <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                <strong>Final Answer: 0.0808 or 8.08%</strong>
+                            </div>
+                        </div>
+                        <div class="tab-content" data-tab-content="exam">
+                            <h4>🎯 Exam Perspective</h4>
+                            <div class="exam-tip">Always sketch the normal curve and shade the area. It helps prevent "1
+                                minus" errors. A Z-score of -1.4 should clearly be a small area on the left.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 2 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q2</span>
+                    <div class="question-text">
+                        <h3>Light Bulb Lifetime</h3>
+                        <p>An electrical firm manufactures light bulbs with mean life 800 hours and SD 40 hours
+                            (normally distributed). Find the probability that a bulb burns between 778 and 834 hours.
+                        </p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="concept">Concept</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                            <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <ul>
+                                <li>Calculate Z-scores for both boundaries (778 and 834).</li>
+                                <li>Probability between two values is \(\Phi(Z_2) - \Phi(Z_1)\).</li>
+                            </ul>
+                        </div>
+                        <div class="tab-content" data-tab-content="concept">
+                            <h4>📚 Concepts Used</h4>
+                            <div class="concept-box">
+                                <h5>Interval Probability</h5>
+                                <div class="formula-box">\(P(a < X < b)=P(Z_a < Z < Z_b)=\Phi(Z_b) - \Phi(Z_a)\)</div>
+                                </div>
+                            </div>
+                            <div class="tab-content" data-tab-content="solution">
+                                <h4>✍️ Full Solution</h4>
+                                <div class="solution-step">
+                                    <h5>1. Calculate Z-scores</h5>
+                                    <p>\(Z_1 = \frac{778 - 800}{40} = -0.55\)</p>
+                                    <p>\(Z_2 = \frac{834 - 800}{40} = 0.85\)</p>
+                                </div>
+                                <div class="solution-step">
+                                    <h5>2. Probability</h5>
+                                    <p>\(P(-0.55 < Z < 0.85)=\Phi(0.85) - \Phi(-0.55)\)</p>
+                                            <p>\(= \Phi(0.85) - [1 - \Phi(0.55)]\)</p>
+                                            <p>\(\approx 0.8023 - [1 - 0.7088] = 0.8023 - 0.2912 = 0.5111\)</p>
+                                </div>
+                                <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                    <strong>Final Answer: 0.5111 or 51.11%</strong>
+                                </div>
+                            </div>
+                            <div class="tab-content" data-tab-content="exam">
+                                <h4>🎯 Exam Perspective</h4>
+                                <div class="exam-tip">When calculating area between values, remember
+                                    \(\Phi(\text{higher}) - \Phi(\text{lower})\). Drawing the area helps verify if your
+                                    result (around 51%) looks reasonable.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUESTION 3 -->
+                <div class="question-module">
+                    <div class="question-header">
+                        <span class="question-number">Q3</span>
+                        <div class="question-text">
+                            <h3>Ball Bearing Scrap Rate</h3>
+                            <p>Diameter of a ball bearing follows \(N(3.0, 0.005^2)\). Specs are \(3.0 \pm 0.01\) cm. On
+                                average, how many ball bearings will be scrapped?</p>
+                        </div>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="question-content">
+                        <div class="tabs-container">
+                            <nav class="tabs-nav">
+                                <button class="tab-btn active" data-tab="hints">Hints</button>
+                                <button class="tab-btn" data-tab="concept">Concept</button>
+                                <button class="tab-btn" data-tab="solution">Solution</button>
+                            </nav>
+                            <div class="tab-content active" data-tab-content="hints">
+                                <h4>💡 Hints</h4>
+                                <p>Scrapped means outside the spec limits. Find the probability of being <em>inside</em>
+                                    the spec first, then subtract from 1.</p>
+                            </div>
+                            <div class="tab-content" data-tab-content="concept">
+                                <h4>📚 Concepts Used</h4>
+                                <div class="concept-box">
+                                    <h5>Rejection Rate</h5>
+                                    <p>\(P(\text{Scrapped}) = 1 - P(\text{Within Specs})\)</p>
+                                </div>
+                            </div>
+                            <div class="tab-content" data-tab-content="solution">
+                                <h4>✍️ Full Solution</h4>
+                                <div class="solution-step">
+                                    <h5>1. Spec Limits</h5>
+                                    <p>Lower Limit = 2.99 cm, Upper Limit = 3.01 cm.</p>
+                                </div>
+                                <div class="solution-step">
+                                    <h5>2. Acceptance Probability</h5>
+                                    <p>\(P(2.99 < X < 3.01)=P\left(\frac{2.99-3.0}{0.005} < Z <
+                                            \frac{3.01-3.0}{0.005}\right)\)</p>
+                                            <p>\(= P(-2 < Z < 2)=\Phi(2) - \Phi(-2)\)</p>
+                                                    <p>\(= 0.9772 - 0.0228 = 0.9544\)</p>
+                                </div>
+                                <div class="solution-step">
+                                    <h5>3. Scrap Rate</h5>
+                                    <p>Scrap Rate \(= 1 - 0.9544 = 0.0456\).</p>
+                                </div>
+                                <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                    <strong>Final Answer: 4.56% of bearings will be scrapped.</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUESTION 4 -->
+                <div class="question-module">
+                    <div class="question-header">
+                        <span class="question-number">Q4</span>
+                        <div class="question-text">
+                            <h3>Determining Specification Tolerance</h3>
+                            <p>Gauges reject components not within \(1.50 \pm d\). Measurement is \(N(1.50, 0.2^2)\).
+                                Determine \(d\) such that the specifications cover 95% of the measurements.</p>
+                        </div>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="question-content">
+                        <div class="tabs-container">
+                            <nav class="tabs-nav">
+                                <button class="tab-btn active" data-tab="hints">Hints</button>
+                                <button class="tab-btn" data-tab="concept">Concept</button>
+                                <button class="tab-btn" data-tab="solution">Solution</button>
+                                <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                            </nav>
+                            <div class="tab-content active" data-tab-content="hints">
+                                <h4>💡 Hints</h4>
+                                <p>95% coverage means the area between \(-z\) and \(+z\) is 0.95. This relates to the
+                                    critical value in statistics.</p>
+                            </div>
+                            <div class="tab-content" data-tab-content="concept">
+                                <h4>📚 Concepts Used</h4>
+                                <div class="concept-box">
+                                    <h5>Inverse Normal Mapping</h5>
+                                    <p>Instead of finding probability from Z, we find Z from probability.</p>
+                                </div>
+                            </div>
+                            <div class="tab-content" data-tab-content="solution">
+                                <h4>✍️ Full Solution</h4>
+                                <div class="solution-step">
+                                    <h5>1. Find Critical Z-score</h5>
+                                    <p>For central 95% area, we have 2.5% in each tail.</p>
+                                    <p>\(\Phi(z) = 0.975 \implies z \approx 1.96\).</p>
+                                </div>
+                                <div class="solution-step">
+                                    <h5>2. Solve for d</h5>
+                                    <p>\(Z = \frac{\text{Absolute Deviation}}{\sigma} = \frac{d}{0.2}\)</p>
+                                    <p>\(1.96 = \frac{d}{0.2} \implies d = 0.392\).</p>
+                                </div>
+                                <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                    <strong>Final Answer: d = 0.392</strong>
+                                </div>
+                            </div>
+                            <div class="tab-content" data-tab-content="exam">
+                                <h4>🎯 Exam Perspective</h4>
+                                <div class="exam-tip">Memorize the critical Z-values for 90% (1.645), 95% (1.96), and
+                                    99% (2.576) to save time.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUESTION 5 -->
+                <div class="question-module">
+                    <div class="question-header">
+                        <span class="question-number">Q5</span>
+                        <div class="question-text">
+                            <h3>Resistor Tolerance</h3>
+                            <p>Resistors have mean 40 ohms and SD 2 ohms (Normal). What percentage of resistors will
+                                have resistance exceeding 43 ohms?</p>
+                        </div>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="question-content">
+                        <div class="tabs-container">
+                            <nav class="tabs-nav">
+                                <button class="tab-btn active" data-tab="hints">Hints</button>
+                                <button class="tab-btn" data-tab="solution">Solution</button>
+                            </nav>
+                            <div class="tab-content active" data-tab-content="hints">
+                                <h4>💡 Hints</h4>
+                                <p>Find the Z-score for 43 and then find the area to the <em>right</em>.</p>
+                            </div>
+                            <div class="tab-content" data-tab-content="solution">
+                                <h4>✍️ Full Solution</h4>
+                                <div class="solution-step">
+                                    <h5>1. Z-score</h5>
+                                    <p>\(Z = \frac{43 - 40}{2} = 1.5\)</p>
+                                </div>
+                                <div class="solution-step">
+                                    <h5>2. Probability</h5>
+                                    <p>\(P(X > 43) = P(Z > 1.5) = 1 - \Phi(1.5)\)</p>
+                                    <p>\(= 1 - 0.9332 = 0.0668\)</p>
+                                </div>
+                                <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                    <strong>Final Answer: 6.68%</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUESTION 6 -->
+                <div class="question-module">
+                    <div class="question-header">
+                        <span class="question-number">Q6</span>
+                        <div class="question-text">
+                            <h3>Resistor with Measurement Rounding</h3>
+                            <p>Find the percentage of resistances exceeding 43 ohms if resistance is measured to the
+                                <strong>nearest ohm</strong>.</p>
+                        </div>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="question-content">
+                        <div class="tabs-container">
+                            <nav class="tabs-nav">
+                                <button class="tab-btn active" data-tab="hints">Hints</button>
+                                <button class="tab-btn" data-tab="concept">Concept</button>
+                                <button class="tab-btn" data-tab="solution">Solution</button>
+                            </nav>
+                            <div class="tab-content active" data-tab-content="hints">
+                                <h4>💡 Hints</h4>
+                                <p>Rounding to 43 means the true value is between 42.5 and 43.5. Exceeding 43 means
+                                    being 44 or higher.</p>
+                            </div>
+                            <div class="tab-content" data-tab-content="concept">
+                                <h4>📚 Concepts Used</h4>
+                                <div class="concept-box">
+                                    <h5>Continuity Correction</h5>
+                                    <p>To account for rounding, we look at the boundary halfway between the rounding
+                                        points. To exceed 43, the value must be \( \ge 43.5 \).</p>
+                                </div>
+                            </div>
+                            <div class="tab-content" data-tab-content="solution">
+                                <h4>✍️ Full Solution</h4>
+                                <p>To exceed 43 (when rounded to nearest integer), the true value \(X\) must be \(>
+                                    43.5\).</p>
+                                <p>\(Z = \frac{43.5 - 40}{2} = 1.75\)</p>
+                                <p>\(P(X > 43.5) = 1 - \Phi(1.75) = 1 - 0.9599 = 0.0401\)</p>
+                                <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                    <strong>Final Answer: 4.01%</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUESTION 7 -->
+                <div class="question-module">
+                    <div class="question-header">
+                        <span class="question-number">Q7</span>
+                        <div class="question-text">
+                            <h3>Exam Grade Cutoffs</h3>
+                            <p>Average grade 74, SD 7. If top 12% get A, what is the lowest possible A and highest
+                                possible B? (Normal curve assumption)</p>
+                        </div>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="question-content">
+                        <div class="tabs-container">
+                            <nav class="tabs-nav">
+                                <button class="tab-btn active" data-tab="hints">Hints</button>
+                                <button class="tab-btn" data-tab="solution">Solution</button>
+                                <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                            </nav>
+                            <div class="tab-content active" data-tab-content="hints">
+                                <h4>💡 Hints</h4>
+                                <p>Top 12% means finding the Z-value where 88% of the distribution is below it.</p>
+                            </div>
+                            <div class="tab-content" data-tab-content="solution">
+                                <h4>✍️ Full Solution</h4>
+                                <div class="solution-step">
+                                    <h5>1. Find Z-score for \(\Phi(z) = 0.88\)</h5>
+                                    <p>From Z-table, \(z \approx 1.175\).</p>
+                                </div>
+                                <div class="solution-step">
+                                    <h5>2. Revert to Raw Score</h5>
+                                    <p>\(X = \mu + z\sigma\)</p>
+                                    <p>\(X = 74 + (1.175 \times 7) = 74 + 8.225 = 82.225\)</p>
+                                </div>
+                                <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                    <strong>Lowest A grade \(\approx 82.23\). Highest B is just below this.</strong>
+                                </div>
+                            </div>
+                            <div class="tab-content" data-tab-content="exam">
+                                <h4>🎯 Exam Perspective</h4>
+                                <div class="exam-tip">In integer-based grading, the lowest A would be 83 and highest B
+                                    would be 82.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUESTION 8 -->
+                <div class="question-module">
+                    <div class="question-header">
+                        <span class="question-number">Q8</span>
+                        <div class="question-text">
+                            <h3>Determining the Sixth Decile</h3>
+                            <p>Using the exam data (\(\mu=74, \sigma=7\)), find the sixth decile.</p>
+                        </div>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="question-content">
+                        <div class="tabs-container">
+                            <nav class="tabs-nav">
+                                <button class="tab-btn active" data-tab="hints">Hints</button>
+                                <button class="tab-btn" data-tab="concept">Concept</button>
+                                <button class="tab-btn" data-tab="solution">Solution</button>
+                            </nav>
+                            <div class="tab-content active" data-tab-content="hints">
+                                <h4>💡 Hints</h4>
+                                <p>Sixth decile (\(D_6\)) is the 60th percentile.</p>
+                            </div>
+                            <div class="tab-content" data-tab-content="concept">
+                                <h4>📚 Concepts Used</h4>
+                                <div class="concept-box">
+                                    <h5>Deciles</h5>
+                                    <p>Points that split data into 10% increments. \(D_6 = \Phi(z) = 0.60\).</p>
+                                </div>
+                            </div>
+                            <div class="tab-content" data-tab-content="solution">
+                                <h4>✍️ Full Solution</h4>
+                                <p>For cumulative area = 0.60, \(z \approx 0.253\).</p>
+                                <p>\(X = 74 + (0.253 \times 7) = 74 + 1.77 = 75.77\)</p>
+                                <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                    <strong>Sixth Decile \(\approx 75.77\)</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUESTION 9 -->
+                <div class="question-module">
+                    <div class="question-header">
+                        <span class="question-number">Q9</span>
+                        <div class="question-text">
+                            <h3>Bank Service Time</h3>
+                            <p>Time spent in a bank is exponentially distributed with mean 10 minutes. (a) P(time > 15),
+                                (b) P(time > 15 | time > 10).</p>
+                        </div>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="question-content">
+                        <div class="tabs-container">
+                            <nav class="tabs-nav">
+                                <button class="tab-btn active" data-tab="hints">Hints</button>
+                                <button class="tab-btn" data-tab="concept">Concept</button>
+                                <button class="tab-btn" data-tab="solution">Solution</button>
+                                <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                            </nav>
+                            <div class="tab-content active" data-tab-content="hints">
+                                <h4>💡 Hints</h4>
+                                <p>Parameter \(\lambda = 1/10 = 0.1\). Use the memoryless property for part (b).</p>
+                            </div>
+                            <div class="tab-content" data-tab-content="concept">
+                                <h4>📚 Concepts Used</h4>
+                                <div class="concept-box">
+                                    <h5>Survival Function</h5>
+                                    <div class="formula-box">\(P(X > x) = e^{-\lambda x}\)</div>
+                                </div>
+                                <div class="concept-box">
+                                    <h5>Memoryless Property</h5>
+                                    <p>Past duration doesn't affect future likelihood: \(P(X > s+t \mid X > s) = P(X >
+                                        t)\).</p>
+                                </div>
+                            </div>
+                            <div class="tab-content" data-tab-content="solution">
+                                <h4>✍️ Full Solution</h4>
+                                <div class="solution-step">
+                                    <h5>Part (a)</h5>
+                                    <p>\(P(X > 15) = e^{-0.1 \times 15} = e^{-1.5} \approx 0.2231\)</p>
+                                </div>
+                                <div class="solution-step">
+                                    <h5>Part (b)</h5>
+                                    <p>\(P(X > 15 \mid X > 10) = P(X > 5) \text{ (due to memoryless poperty)}\)</p>
+                                    <p>\(= e^{-0.1 \times 5} = e^{-0.5} \approx 0.6065\)</p>
+                                </div>
+                                <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                    <strong>Answers: (a) 0.2231, (b) 0.6065</strong>
+                                </div>
+                            </div>
+                            <div class="tab-content" data-tab-content="exam">
+                                <h4>🎯 Exam Perspective</h4>
+                                <div class="exam-tip">Writing "By memoryless property" in part (b) shows the examiner
+                                    you understand the deep logic and simplifies your math significantly!</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUESTION 10 -->
+                <div class="question-module">
+                    <div class="question-header">
+                        <span class="question-number">Q10</span>
+                        <div class="question-text">
+                            <h3>Clerk Service Symmetry</h3>
+                            <p>Jones and Brown are being served. Smith enters and starts service as soon as one leaves.
+                                If service times are exponential, what is the probability Smith is the last to leave?
+                            </p>
+                        </div>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="question-content">
+                        <div class="tabs-container">
+                            <nav class="tabs-nav">
+                                <button class="tab-btn active" data-tab="hints">Hints</button>
+                                <button class="tab-btn" data-tab="concept">Concept</button>
+                                <button class="tab-btn" data-tab="solution">Solution</button>
+                            </nav>
+                            <div class="tab-content active" data-tab-content="hints">
+                                <h4>💡 Hints</h4>
+                                <p>No calculation needed. Think about the state of the system the moment Smith starts
+                                    his service. Who is left?</p>
+                            </div>
+                            <div class="tab-content" data-tab-content="concept">
+                                <h4>📚 Concepts Used</h4>
+                                <p>Symmetry and Memoryless property of the Exponential distribution.</p>
+                            </div>
+                            <div class="tab-content" data-tab-content="solution">
+                                <p>1. Smith starts his service when either Jones or Brown finishes. Let's say Jones
+                                    leaves.</p>
+                                <p>2. At this instant, Brown is still in service. Due to <strong>memoryless
+                                        property</strong>, Brown's remaining time has the exact same distribution as a
+                                    fresh service time.</p>
+                                <p>3. Smith is also starting a fresh service time. Both are identical independent
+                                    exponential variables.</p>
+                                <p>4. By symmetry, the probability that Smith finishes after Brown is 1/2.</p>
+                                <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                    <strong>Final Answer: 1/2 or 0.5</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUESTION 11 -->
+                <div class="question-module">
+                    <div class="question-header">
+                        <span class="question-number">Q11</span>
+                        <div class="question-text">
+                            <h3>Machine Repair Time</h3>
+                            <p>Repair time T is exponential with mean 0.5 hours. (a) P(T > 0.5), (b) P(T ≥ 12.5 | T >
+                                12).</p>
+                        </div>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="question-content">
+                        <div class="tabs-container">
+                            <nav class="tabs-nav">
+                                <button class="tab-btn active" data-tab="hints">Hints</button>
+                                <button class="tab-btn" data-tab="concept">Concept</button>
+                                <button class="tab-btn" data-tab="solution">Solution</button>
+                            </nav>
+                            <div class="tab-content active" data-tab-content="hints">
+                                <h4>💡 Hints</h4>
+                                <p>\(\lambda = 1/0.5 = 2\).</p>
+                            </div>
+                            <div class="tab-content" data-tab-content="concept">
+                                <h4>📚 Concepts Used</h4>
+                                <p>Memoryless property transforms the conditional probability into a simple one.</p>
+                            </div>
+                            <div class="tab-content" data-tab-content="solution">
+                                <div class="solution-step">
+                                    <h5>Part (a)</h5>
+                                    <p>\(P(T > 0.5) = e^{-2 \times 0.5} = e^{-1} \approx 0.3679\)</p>
+                                </div>
+                                <div class="solution-step">
+                                    <h5>Part (b)</h5>
+                                    <p>\(P(T \ge 12.5 \mid T > 12) = P(T \ge 0.5)\)</p>
+                                    <p>\(= e^{-2 \times 0.5} = e^{-1} \approx 0.3679\)</p>
+                                </div>
+                                <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                    <strong>Both parts yield \(e^{-1} \approx 0.368\)</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUESTION 12 -->
+                <div class="question-module">
+                    <div class="question-header">
+                        <span class="question-number">Q12</span>
+                        <div class="question-text">
+                            <h3>The Paradox of Aging</h3>
+                            <p>Lifetime of a radio is exponential with mean 10 years. If you buy a 10-year-old radio,
+                                what's the probability it works another 10 years?</p>
+                        </div>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="question-content">
+                        <div class="tabs-container">
+                            <nav class="tabs-nav">
+                                <button class="tab-btn active" data-tab="hints">Hints</button>
+                                <button class="tab-btn" data-tab="solution">Solution</button>
+                                <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                            </nav>
+                            <div class="tab-content active" data-tab-content="hints">
+                                <h4>💡 Hints</h4>
+                                <p>This is the counter-intuitive part of exponential distribution: things don't "wear
+                                    out."</p>
+                            </div>
+                            <div class="tab-content" data-tab-content="solution">
+                                <p>Probability given survival for 10 years, to survive another 10:</p>
+                                <p>\(P(X > 20 \mid X > 10) = P(X > 10)\)</p>
+                                <p>\(= e^{-(1/10) \times 10} = e^{-1} \approx 0.3679\)</p>
+                                <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                    <strong>Answer: 0.368</strong>
+                                </div>
+                            </div>
+                            <div class="tab-content" data-tab-content="exam">
+                                <h4>🎯 Exam Perspective</h4>
+                                <div class="exam-tip">Explain <em>why</em> the answer is such: "Due to the memoryless
+                                    property, the probability depends only on the additional time interval."</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUESTION 13 -->
+                <div class="question-module">
+                    <div class="question-header">
+                        <span class="question-number">Q13</span>
+                        <div class="question-text">
+                            <h3>MIT Soccer Points PMF</h3>
+                            <p>Two games. Points: Win=2, Tie=1, Loss=0. Game 1: P(Not lose)=0.4. Game 2: P(Not
+                                lose)=0.7. Not losing implies Win/Tie equally likely. Find PMF of total points.</p>
+                        </div>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="question-content">
+                        <div class="tabs-container">
+                            <nav class="tabs-nav">
+                                <button class="tab-btn active" data-tab="hints">Hints</button>
+                                <button class="tab-btn" data-tab="solution">Solution</button>
+                                <button class="tab-btn" data-tab="concept">Concept</button>
+                            </nav>
+                            <div class="tab-content active" data-tab-content="hints">
+                                <h4>💡 Hints</h4>
+                                <p>List possible outcomes for each game: {0, 1, 2}. Combine them using multiplication
+                                    rule.</p>
+                            </div>
+                            <div class="tab-content" data-tab-content="concept">
+                                <h4>📚 Concepts Used</h4>
+                                <p>PMF of sum of independent variables.</p>
+                            </div>
+                            <div class="tab-content" data-tab-content="solution">
+                                <div class="solution-step">
+                                    <h5>Game 1 probabilities</h5>
+                                    <p>P(0)=0.6, P(1)=0.2, P(2)=0.2</p>
+                                </div>
+                                <div class="solution-step">
+                                    <h5>Game 2 probabilities</h5>
+                                    <p>P(0)=0.3, P(1)=0.35, P(2)=0.35</p>
+                                </div>
+                                <div class="solution-step">
+                                    <h5>Total PMF Calculation</h5>
+                                    <ul>
+                                        <li>P(X=0) = 0.6 × 0.3 = 0.18</li>
+                                        <li>P(X=1) = (0.6 × 0.35) + (0.2 × 0.3) = 0.27</li>
+                                        <li>P(X=2) = (0.6 × 0.35) + (0.2 × 0.3) + (0.2 × 0.35) = 0.34</li>
+                                        <li>P(X=3) = (0.2 × 0.35) + (0.2 × 0.35) = 0.14</li>
+                                        <li>P(X=4) = 0.2 × 0.35 = 0.07</li>
+                                    </ul>
+                                </div>
+                                <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                    <strong>Final PMF: {0.18, 0.27, 0.34, 0.14, 0.07}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUESTION 14 -->
+                <div class="question-module">
+                    <div class="question-header">
+                        <span class="question-number">Q14</span>
+                        <div class="question-text">
+                            <h3>Chess Match Match Duration</h3>
+                            <p>1st win wins match, else match is drawn after 10 draws. G probabilities: Fischer win 0.4,
+                                Spassky win 0.3, Draw 0.3. Find Fischer's win probability and match duration PMF.</p>
+                        </div>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="question-content">
+                        <div class="tabs-container">
+                            <nav class="tabs-nav">
+                                <button class="tab-btn active" data-tab="hints">Hints</button>
+                                <button class="tab-btn" data-tab="solution">Solution</button>
+                            </nav>
+                            <div class="tab-content active" data-tab-content="hints">
+                                <h4>💡 Hints</h4>
+                                <p>Fischer wins if he wins in game 1, or draws game 1 and wins game 2, etc.</p>
+                            </div>
+                            <div class="tab-content" data-tab-content="solution">
+                                <div class="solution-step">
+                                    <h5>(a) Fischer wins</h5>
+                                    <p>Sum of a finite geometric series.</p>
+                                    <p>\( \sum_{k=1}^{10} (0.3)^{k-1} \times 0.4 = 0.4 \frac{1-0.3^{10}}{1-0.3} \approx
+                                        0.5714 \)</p>
+                                </div>
+                                <div class="solution-step">
+                                    <h5>(b) PMF of Duration T</h5>
+                                    <p>\( P(T=k) = (0.3)^{k-1}(0.7) \) for \( k \in [1, 9] \)</p>
+                                    <p>\( P(T=10) = 0.3^9 \)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUESTION 15 -->
+                <div class="question-module">
+                    <div class="question-header">
+                        <span class="question-number">Q15</span>
+                        <div class="question-text">
+                            <h3>Standard Normal Benchmarks</h3>
+                            <p>Compute probabilities for events \(\{X > k\sigma\}\) and \(\{|X| > k\sigma\}\) for
+                                \(k=1,2,3\).</p>
+                        </div>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="question-content">
+                        <div class="tabs-container">
+                            <nav class="tabs-nav">
+                                <button class="tab-btn active" data-tab="hints">Hints</button>
+                                <button class="tab-btn" data-tab="solution">Solution</button>
+                            </nav>
+                            <div class="tab-content active" data-tab-content="hints">
+                                <h4>💡 Hints</h4>
+                                <p>These values are the "magic numbers" of statistics. You'll recognize the 95% and
+                                    99.7% rules here.</p>
+                            </div>
+                            <div class="tab-content" data-tab-content="solution">
+                                <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                                    <tr style="border-bottom: 2px solid #ddd;">
+                                        <th style="padding: 10px; text-align: left;">k</th>
+                                        <th style="padding: 10px; text-align: left;">P(X > kσ)</th>
+                                        <th style="padding: 10px; text-align: left;">P(|X| > kσ)</th>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid #eee;">
+                                        <td style="padding: 10px;">1</td>
+                                        <td style="padding: 10px;">0.1587</td>
+                                        <td style="padding: 10px;">0.3174</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid #eee;">
+                                        <td style="padding: 10px;">2</td>
+                                        <td style="padding: 10px;">0.0228</td>
+                                        <td style="padding: 10px;">0.0456</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 10px;">3</td>
+                                        <td style="padding: 10px;">0.0013</td>
+                                        <td style="padding: 10px;">0.0026</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="footer" style="margin-top: 4rem;">
+                <p>Probability Portal – Mathematics-I (CDA101)</p>
+                <p class="footer-note">Complete Tutorial Sheet 4 Solution Set</p>
+                <a href="index.html" class="back-btn" style="margin-top: 1rem;">← Back to Portal</a>
+            </footer>
+        </div>
+        <script src="script.js"></script>
+</body>
+
+</html>

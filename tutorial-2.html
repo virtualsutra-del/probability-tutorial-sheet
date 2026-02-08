@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Sheet 2 – Combinatorics & Probability | CDA101</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="tutorial-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress"></div>
+
+    <div class="container tutorial-page">
+        <!-- Header -->
+        <header class="tutorial-header">
+            <a href="index.html" class="back-btn">← Back to Portal</a>
+            <div class="tutorial-title-section">
+                <h1>Tutorial Sheet 2</h1>
+                <h2>Combinatorics & Probability</h2>
+                <p class="tutorial-subtitle">Counting techniques, permutations, combinations, and probability
+                    applications</p>
+            </div>
+            <div class="progress-info">
+                <span class="question-badge">16 Questions</span>
+            </div>
+        </header>
+
+        <!-- Professor's Note -->
+        <div class="note-box professor-note">
+            <div class="note-icon">👨‍🏫</div>
+            <div class="note-content">
+                <h3>Professor's Note</h3>
+                <p>Counting is the backbone of probability to equipriobable spaces. The key to these problems is
+                    identifying <strong>'Order vs No Order'</strong> and <strong>'Replacement vs No
+                        Replacement'</strong>.
+                    Always ask: "Does the order of selection matter?" and "Are the objects distinct or identical?".</p>
+            </div>
+        </div>
+
+        <!-- QUESTION 1 -->
+        <div class="question-module">
+            <div class="question-header">
+                <span class="question-number">Q1</span>
+                <div class="question-text">
+                    <h3>Committee Formation</h3>
+                    <p>From a group of 7 men and 6 women, five persons are to be selected to form a committee so that at
+                        least 3 men are there on the committee. In how many ways can it be done?</p>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="question-content">
+                <div class="tabs-container">
+                    <nav class="tabs-nav">
+                        <button class="tab-btn active" data-tab="hints">Hints</button>
+                        <button class="tab-btn" data-tab="asked">What's Asked</button>
+                        <button class="tab-btn" data-tab="concept">Concept</button>
+                        <button class="tab-btn" data-tab="solution">Solution</button>
+                        <button class="tab-btn" data-tab="variations">Variations</button>
+                        <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                    </nav>
+
+                    <div class="tab-content active" data-tab-content="hints">
+                        <h4>💡 Hints</h4>
+                        <ul>
+                            <li>"Selected" implies order does NOT matter → Use Combinations (nCr).</li>
+                            <li>"At least 3 men" means you can have 3, 4, or 5 men.</li>
+                            <li>These are mutually exclusive cases. Calculate each case and ADD them.</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="asked">
+                        <h4>📝 What's Being Asked</h4>
+                        <p>We need to pick 5 people total from (7M + 6W).</p>
+                        <p>Constraint: Men count ≥ 3.</p>
+                        <p>Valid compositions: (3M, 2W) OR (4M, 1W) OR (5M, 0W).</p>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="concept">
+                        <h4>📚 Concepts Used</h4>
+                        <div class="concept-box">
+                            <h5>Addition Principle</h5>
+                            <p>If cases are mutually exclusive (cannot happen at same time), ADD their counts.</p>
+                        </div>
+                        <div class="concept-box">
+                            <h5>Multiplication Principle</h5>
+                            <p>If tasks happen in sequence (Select Men AND Select Women), MULTIPLY their counts.</p>
+                            <div class="formula-box">Total Ways = C(Men) × C(Women)</div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="solution">
+                        <h4>✍️ Full Solution</h4>
+
+                        <div class="solution-step">
+                            <h5>Case 1: 3 Men and 2 Women</h5>
+                            <p>Choose 3 men from 7: C(7,3)</p>
+                            <p>Choose 2 women from 6: C(6,2)</p>
+                            <p>Ways = C(7,3) × C(6,2) = 35 × 15 = 525</p>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Case 2: 4 Men and 1 Woman</h5>
+                            <p>Choose 4 men from 7: C(7,4)</p>
+                            <p>Choose 1 woman from 6: C(6,1)</p>
+                            <p>Ways = C(7,4) × C(6,1) = 35 × 6 = 210</p>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Case 3: 5 Men and 0 Women</h5>
+                            <p>Choose 5 men from 7: C(7,5)</p>
+                            <p>Choose 0 women from 6: C(6,0)</p>
+                            <p>Ways = C(7,5) × 1 = 21</p>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Total Ways</h5>
+                            <p>Total = Case 1 + Case 2 + Case 3</p>
+                            <div class="formula-box">525 + 210 + 21 = 756</div>
+                        </div>
+
+                        <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                            <strong>Final Answer: 756</strong>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="variations">
+                        <h4>🔄 How Examiners Twist This</h4>
+                        <ul>
+                            <li><strong>"At most":</strong> E.g., at most 2 men (Cases: 0, 1, or 2 men).</li>
+                            <li><strong>"Particular person included/excluded":</strong> Fix that person first, then
+                                choose the rest.</li>
+                            <li><strong>"Majority":</strong> Committee of 5, men must be in majority (Men > Women).</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="exam">
+                        <h4>🎯 Exam Perspective</h4>
+                        <div class="exam-tip">
+                            <strong>Marks Weight:</strong> 3 marks (Easy/Standard)
+                        </div>
+                        <div class="exam-tip">
+                            <strong>Common Mistake:</strong> Calculating C(7,3) × C(10, 2) (Selecting 3 men first, then
+                            any 2 from remaining). This is WRONG because it overcounts (introduces order among the men).
+                            Always use mutually exclusive cases.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUESTION 2 -->
+        <div class="question-module">
+            <div class="question-header">
+                <span class="question-number">Q2</span>
+                <div class="question-text">
+                    <h3>Word Arrangements</h3>
+                    <p>In how many ways can the letters of the word <strong>STATISTICS</strong> be arranged? In how many
+                        of these do the vowels occur together?</p>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="question-content">
+                <div class="tabs-container">
+                    <nav class="tabs-nav">
+                        <button class="tab-btn active" data-tab="hints">Hints</button>
+                        <button class="tab-btn" data-tab="asked">What's Asked</button>
+                        <button class="tab-btn" data-tab="concept">Concept</button>
+                        <button class="tab-btn" data-tab="solution">Solution</button>
+                        <button class="tab-btn" data-tab="variations">Variations</button>
+                        <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                    </nav>
+
+                    <div class="tab-content active" data-tab-content="hints">
+                        <h4>💡 Hints</h4>
+                        <ul>
+                            <li>Part 1: Permutation of multiset. Formula: n! / (p! q! r!...)</li>
+                            <li>Part 2: "String Method". Tie the vowels (A, I, I) together as one "super-letter".</li>
+                            <li>Don't forget to arrange the vowels <em>inside</em> the super-letter group!</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="asked">
+                        <h4>📝 What's Being Asked</h4>
+                        <ol>
+                            <li>Total distinct permutations of "STATISTICS".</li>
+                            <li>Permutations where [A, I, I] are adjacent blocks (e.g., STT[AII]STCS).</li>
+                        </ol>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="concept">
+                        <h4>📚 Concepts Used</h4>
+                        <div class="concept-box">
+                            <h5>Multinomial Coefficient</h5>
+                            <p>Number of ways to arrange n items where n1 are alike, n2 are alike...</p>
+                            <div class="formula-box">N = n! / (n1! × n2! × ...)</div>
+                        </div>
+                        <div class="concept-box">
+                            <h5>String Method</h5>
+                            <p>To keep items together, treat them as a single unit. Then multiply by internal
+                                arrangements.</p>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="solution">
+                        <h4>✍️ Full Solution</h4>
+
+                        <div class="solution-step">
+                            <h5>Analysis of Word</h5>
+                            <p>S-T-A-T-I-S-T-I-C-S (10 letters)</p>
+                            <ul>
+                                <li>S: 3 times</li>
+                                <li>T: 3 times</li>
+                                <li>I: 2 times</li>
+                                <li>A: 1 time</li>
+                                <li>C: 1 time</li>
+                            </ul>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Part 1: Total Arrangements</h5>
+                            <div class="formula-box">
+                                Ways = 10! / (3! × 3! × 2! × 1! × 1!)<br>
+                                = 3,628,800 / (6 × 6 × 2)<br>
+                                = 3,628,800 / 72<br>
+                                = 50,400
+                            </div>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Part 2: Vowels Together</h5>
+                            <p>Vowels: {A, I, I}. Consonants: {S, S, S, T, T, T, C}.</p>
+                            <p>Treat {A, I, I} as one unit <strong>X</strong>.</p>
+                            <p>Now we arrange {S, S, S, T, T, T, C, X}. Total 8 units.</p>
+                            <ul>
+                                <li>Outer Arrangement: 8! / (3! × 3!) (S repeated 3, T repeated 3)</li>
+                                <li>Inner Arrangement of {A, I, I}: 3! / 2! (I repeated 2)</li>
+                            </ul>
+                            <p>Total = [8! / (6×6)] × [3! / 2!]</p>
+                            <p>= [40320 / 36] × 3</p>
+                            <p>= 1120 × 3 = 3360</p>
+                        </div>
+
+                        <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                            <strong>Answers: 50,400 (Total), 3,360 (Vowels Together)</strong>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="exam">
+                        <h4>🎯 Exam Perspective</h4>
+                        <div class="exam-tip">
+                            <strong>Marks Weight:</strong> 3-4 marks
+                        </div>
+                        <div class="exam-tip">
+                            <strong>Common Mistake:</strong> Forgetting internal arrangement of the tied group (even if
+                            identical, check n!/p!). Here {A,I,I} has 3!/2! arrangements, not just 1.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUESTION 3 -->
+        <div class="question-module">
+            <div class="question-header">
+                <span class="question-number">Q3</span>
+                <div class="question-text">
+                    <h3>Round Table</h3>
+                    <p>In how many ways can 5 men and 2 ladies be arranged at a round table if two ladies are never
+                        together?</p>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="question-content">
+                <div class="tabs-container">
+                    <nav class="tabs-nav">
+                        <button class="tab-btn active" data-tab="hints">Hints</button>
+                        <button class="tab-btn" data-tab="asked">What's Asked</button>
+                        <button class="tab-btn" data-tab="concept">Concept</button>
+                        <button class="tab-btn" data-tab="solution">Solution</button>
+                        <button class="tab-btn" data-tab="variations">Variations</button>
+                        <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                    </nav>
+
+                    <div class="tab-content active" data-tab-content="hints">
+                        <h4>💡 Hints</h4>
+                        <ul>
+                            <li>Use "Gap Method".</li>
+                            <li>Seat the majority group (Men) first in a circle.</li>
+                            <li>Then place Women in the gaps created by Men.</li>
+                            <li>Arranging n things in circle = (n-1)!. Placing in gaps is linear permutation.</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="asked">
+                        <h4>📝 What's Being Asked</h4>
+                        <p>Circular arrangement of 7 people.</p>
+                        <p>Constraint: No two L are adjacent (L-L is forbidden).</p>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="concept">
+                        <h4>📚 Concepts Used</h4>
+                        <div class="concept-box">
+                            <h5>Circular Permutation</h5>
+                            <p>Number of ways to arrange n distinct objects in a circle = (n-1)!.</p>
+                        </div>
+                        <div class="concept-box">
+                            <h5>Gap Method</h5>
+                            <p>To ensure NO TWO items of Type B are together: Arrange Type A first. Then put Type B in
+                                gaps.</p>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="solution">
+                        <h4>✍️ Full Solution</h4>
+
+                        <div class="solution-step">
+                            <h5>Step 1: Seat the Men</h5>
+                            <p>5 Men in a circle.</p>
+                            <p>Ways = (5 - 1)! = 4! = 24.</p>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Step 2: Identify Gaps</h5>
+                            <p>5 Men create 5 gaps (spaces between them) in a circle.</p>
+                            <p>_ M _ M _ M _ M _ M _</p>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Step 3: Seat the Ladies</h5>
+                            <p>We need to place 2 Ladies in 5 available gaps.</p>
+                            <p>Order matters (Ladies are distinct persons).</p>
+                            <p>Ways = P(5, 2) = 5 × 4 = 20.</p>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Total Ways</h5>
+                            <div class="formula-box">
+                                = (Ways to seat Men) × (Ways to seat Ladies)<br>
+                                = 24 × 20<br>
+                                = 480
+                            </div>
+                        </div>
+
+                        <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                            <strong>Final Answer: 480</strong>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="variations">
+                        <h4>🔄 How Examiners Twist This</h4>
+                        <ul>
+                            <li><strong>Necklace:</strong> Beads on a necklace can be flipped. Divide by 2.</li>
+                            <li><strong>Specific Neighbors:</strong> "A and B must sit together" (String method in
+                                circle).</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="exam">
+                        <h4>🎯 Exam Perspective</h4>
+                        <div class="exam-tip">
+                            <strong>Marks Weight:</strong> 3 marks
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUESTION 4 -->
+        <div class="question-module">
+            <div class="question-header">
+                <span class="question-number">Q4</span>
+                <div class="question-text">
+                    <h3>Distributing Distinct Objects</h3>
+                    <p>In how many ways can 5 distinct prizes be distributed among 4 students if each student can
+                        receive any number of prizes?</p>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="question-content">
+                <div class="tabs-container">
+                    <nav class="tabs-nav">
+                        <button class="tab-btn active" data-tab="hints">Hints</button>
+                        <button class="tab-btn" data-tab="asked">What's Asked</button>
+                        <button class="tab-btn" data-tab="concept">Concept</button>
+                        <button class="tab-btn" data-tab="solution">Solution</button>
+                        <button class="tab-btn" data-tab="variations">Variations</button>
+                        <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                    </nav>
+
+                    <div class="tab-content active" data-tab-content="hints">
+                        <h4>💡 Hints</h4>
+                        <ul>
+                            <li>Think from the perspective of the PRIZE, not the student.</li>
+                            <li>Take Prize 1. How many options does it have? (4 students).</li>
+                            <li>Take Prize 2. How many options? (Still 4, because "any number" allowed).</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="asked">
+                        <h4>📝 What's Being Asked</h4>
+                        <p>Distribute 5 DISTINCT items into 4 DISTINCT bins.</p>
+                        <p>No restriction on bin capacity (can be empty, can full).</p>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="concept">
+                        <h4>📚 Concepts Used</h4>
+                        <div class="concept-box">
+                            <h5>Distribution (Distinct to Distinct)</h5>
+                            <p>If distributing 'r' distinct objects into 'n' distinct boxes with replacement (repetition
+                                allowed):</p>
+                            <div class="formula-box">Ways = n<sup>r</sup></div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="solution">
+                        <h4>✍️ Full Solution</h4>
+
+                        <div class="solution-step">
+                            <h5>Step-by-Step Selection</h5>
+                            <ul>
+                                <li>Prize 1 can go to Student A, B, C, or D -> 4 options.</li>
+                                <li>Prize 2 can go to Student A, B, C, or D -> 4 options.</li>
+                                <li>...</li>
+                                <li>Prize 5 can go to Student A, B, C, or D -> 4 options.</li>
+                            </ul>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Calculation</h5>
+                            <p>Total Ways = 4 × 4 × 4 × 4 × 4</p>
+                            <div class="formula-box">= 4<sup>5</sup> = 1024</div>
+                        </div>
+
+                        <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                            <strong>Final Answer: 1024</strong>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="exam">
+                        <h4>🎯 Exam Perspective</h4>
+                        <div class="exam-tip">
+                            <strong>Marks Weight:</strong> 2 marks
+                        </div>
+                        <div class="warning-box">
+                            <strong>CONFUSION ALERT:</strong> Is it 4<sup>5</sup> or 5<sup>4</sup>? Always ask "Who has
+                            the choice?". The Prize has 4 choices of students. The Student does not pick prizes
+                            (passive). So (Choices)<sup>Objects</sup>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUESTION 5 -->
+        <div class="question-module">
+            <div class="question-header">
+                <span class="question-number">Q5</span>
+                <div class="question-text">
+                    <h3>Stars and Bars (Identical Objects)</h3>
+                    <p>In how many ways can 10 identical chocolates be distributed among 3 children so that each gets at
+                        least one?</p>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="question-content">
+                <div class="tabs-container">
+                    <nav class="tabs-nav">
+                        <button class="tab-btn active" data-tab="hints">Hints</button>
+                        <button class="tab-btn" data-tab="asked">What's Asked</button>
+                        <button class="tab-btn" data-tab="concept">Concept</button>
+                        <button class="tab-btn" data-tab="solution">Solution</button>
+                        <button class="tab-btn" data-tab="variations">Variations</button>
+                        <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                    </nav>
+
+                    <div class="tab-content active" data-tab-content="hints">
+                        <h4>💡 Hints</h4>
+                        <ul>
+                            <li>Objects are identical. Order doesn't matter, only count matters.</li>
+                            <li>"Distribute n identical items into r bins".</li>
+                            <li>Constraint: "At least one" (Positive Integral Solutions).</li>
+                            <li>Formula: C(n-1, r-1).</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="asked">
+                        <h4>📝 What's Being Asked</h4>
+                        <p>Solve x1 + x2 + x3 = 10</p>
+                        <p>Where x1, x2, x3 ≥ 1 (integers).</p>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="concept">
+                        <h4>📚 Concepts Used</h4>
+                        <div class="concept-box">
+                            <h5>Stars and Bars (Positive Constraints)</h5>
+                            <p>To distribute n identical items to r bins with each bin ≥ 1:</p>
+                            <div class="formula-box">C(n - 1, r - 1)</div>
+                            <p>Visual: Place n items in a row. Choose (r-1) gaps out of (n-1) possible gaps to place
+                                dividers.</p>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="solution">
+                        <h4>✍️ Full Solution</h4>
+
+                        <div class="solution-step">
+                            <h5>Identify Parameters</h5>
+                            <p>Number of items n = 10.</p>
+                            <p>Number of bins r = 3.</p>
+                            <p>Constraint: Each ≥ 1.</p>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Apply Formula</h5>
+                            <p>Ways = C(n-1, r-1)</p>
+                            <p>= C(10-1, 3-1)</p>
+                            <p>= C(9, 2)</p>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Calculation</h5>
+                            <div class="formula-box">
+                                = (9 × 8) / (2 × 1)<br>
+                                = 72 / 2<br>
+                                = 36
+                            </div>
+                        </div>
+
+                        <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                            <strong>Final Answer: 36</strong>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="variations">
+                        <h4>🔄 How Examiners Twist This</h4>
+                        <ul>
+                            <li><strong>Non-negative (≥0):</strong> Formula changes to C(n+r-1, r-1).</li>
+                            <li><strong>Lower bounds:</strong> "x1 ≥ 2". Give 2 items first, then distribute rest.</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="exam">
+                        <h4>🎯 Exam Perspective</h4>
+                        <div class="exam-tip">
+                            <strong>Marks Weight:</strong> 3 marks
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUESTION 6 -->
+        <div class="question-module">
+            <div class="question-header">
+                <span class="question-number">Q6</span>
+                <div class="question-text">
+                    <h3>The Birthday Paradox</h3>
+                    <p>In a room of n people, find the probability that at least two people share the same birthday. At
+                        what value of n does this probability exceed 50%?</p>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="question-content">
+                <div class="tabs-container">
+                    <nav class="tabs-nav">
+                        <button class="tab-btn active" data-tab="hints">Hints</button>
+                        <button class="tab-btn" data-tab="asked">What's Asked</button>
+                        <button class="tab-btn" data-tab="concept">Concept</button>
+                        <button class="tab-btn" data-tab="solution">Solution</button>
+                        <button class="tab-btn" data-tab="variations">Variations</button>
+                        <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                    </nav>
+
+                    <div class="tab-content active" data-tab-content="hints">
+                        <h4>💡 Hints</h4>
+                        <ul>
+                            <li>Use Complement Rule: It is easier to find P(No one shares a birthday).</li>
+                            <li>For no shared birthdays, everyone must have a <em>distinct</em> birthday.</li>
+                            <li>First person: 365 options. Second: 364... nth: (365-n+1).</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="asked">
+                        <h4>📝 What's Being Asked</h4>
+                        <p>Calculate P(At least one overlap).</p>
+                        <p>Find minimum 'n' such that P > 0.5.</p>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="concept">
+                        <h4>📚 Concepts Used</h4>
+                        <div class="concept-box">
+                            <h5>Complementary Probability</h5>
+                            <p>P(Match) = 1 - P(No Match)</p>
+                        </div>
+                        <div class="concept-box">
+                            <h5>Permutations with Large Numbers</h5>
+                            <p>P(n) = 1 - [P(365, n) / 365<sup>n</sup>]</p>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="solution">
+                        <h4>✍️ Full Solution</h4>
+
+                        <div class="solution-step">
+                            <h5>Step 1: Calculate P(No Match)</h5>
+                            <p>Total possible birthday assignments for n people = 365<sup>n</sup>.</p>
+                            <p>Favorable assignments (all distinct):</p>
+                            <p>365 × 364 × ... × (365 - n + 1) = P(365, n).</p>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Step 2: Apply Complement Rule</h5>
+                            <div class="formula-box">
+                                P(Match) = 1 - [365! / (365-n)!] / 365<sup>n</sup>
+                            </div>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Step 3: Finding n for 50%</h5>
+                            <p>We check values:</p>
+                            <ul>
+                                <li>n=22: P ≈ 0.476</li>
+                                <li>n=23: P ≈ 0.507</li>
+                            </ul>
+                            <div class="formula-box">Minimum n = 23</div>
+                        </div>
+
+                        <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                            <strong>Final Answer: P = 1 - P(365,n)/365ⁿ; n = 23</strong>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="exam">
+                        <h4>🎯 Exam Perspective</h4>
+                        <div class="exam-tip">
+                            <strong>Marks Weight:</strong> 4 marks
+                        </div>
+                        <div class="warning-box">
+                            Common intuition says you need 366 people to be 100% sure (Pigeonhole Principal). But for
+                            50% chance, you only need 23! This counter-intuitive result is why it's a favorite
+                            interview/exam question.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUESTION 7 -->
+        <div class="question-module">
+            <div class="question-header">
+                <span class="question-number">Q7</span>
+                <div class="question-text">
+                    <h3>Sampling With vs Without Replacement</h3>
+                    <p>Urn contains 5 Red and 3 Black balls. Two balls are drawn. Find P(Both Red) if drawn (i) With
+                        Replacement (ii) Without Replacement.</p>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="question-content">
+                <div class="tabs-container">
+                    <nav class="tabs-nav">
+                        <button class="tab-btn active" data-tab="hints">Hints</button>
+                        <button class="tab-btn" data-tab="asked">What's Asked</button>
+                        <button class="tab-btn" data-tab="concept">Concept</button>
+                        <button class="tab-btn" data-tab="solution">Solution</button>
+                        <button class="tab-btn" data-tab="variations">Variations</button>
+                        <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                    </nav>
+
+                    <div class="tab-content active" data-tab-content="hints">
+                        <h4>💡 Hints</h4>
+                        <ul>
+                            <li><strong>Replacement:</strong> Events are independent. Probs don't change.</li>
+                            <li><strong>Without Replacement:</strong> Second draw depends on first. Total decreases by
+                                1.</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="asked">
+                        <h4>📝 What's Being Asked</h4>
+                        <p>Compare probabilities of RR outcome under two sampling methods.</p>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="concept">
+                        <h4>📚 Concepts Used</h4>
+                        <div class="concept-box">
+                            <h5>Hypergeometric vs Binomial</h5>
+                            <p>With Rep = Binomial (Independent).</p>
+                            <p>Without Rep = Hypergeometric (Dependent).</p>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="solution">
+                        <h4>✍️ Full Solution</h4>
+
+                        <div class="solution-step">
+                            <h5>Total Balls</h5>
+                            <p>5 Red + 3 Black = 8 Balls.</p>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>(i) With Replacement</h5>
+                            <p>Draw 1: P(R1) = 5/8. Ball put back.</p>
+                            <p>Draw 2: P(R2) = 5/8.</p>
+                            <div class="formula-box">P(RR) = (5/8) × (5/8) = 25/64 ≈ 0.39</div>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>(ii) Without Replacement</h5>
+                            <p>Draw 1: P(R1) = 5/8. Ball kept out.</p>
+                            <p>Draw 2: Total balls = 7. Red balls = 4.</p>
+                            <p>P(R2 | R1) = 4/7.</p>
+                            <div class="formula-box">P(RR) = (5/8) × (4/7) = 20/56 = 5/14 ≈ 0.357</div>
+                        </div>
+
+                        <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                            <strong>Answer: (i) 25/64, (ii) 5/14</strong>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="exam">
+                        <h4>🎯 Exam Perspective</h4>
+                        <div class="exam-tip">
+                            <strong>Marks Weight:</strong> 2 marks (Basic Concept Check)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUESTION 8 -->
+        <div class="question-module">
+            <div class="question-header">
+                <span class="question-number">Q8</span>
+                <div class="question-text">
+                    <h3>Poker Hands: Full House</h3>
+                    <p>In a 5-card poker hand dealt from a standard 52-card deck, find the number of ways to get a "Full
+                        House" (3 cards of one rank, 2 of another).</p>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="question-content">
+                <div class="tabs-container">
+                    <nav class="tabs-nav">
+                        <button class="tab-btn active" data-tab="hints">Hints</button>
+                        <button class="tab-btn" data-tab="asked">What's Asked</button>
+                        <button class="tab-btn" data-tab="concept">Concept</button>
+                        <button class="tab-btn" data-tab="solution">Solution</button>
+                        <button class="tab-btn" data-tab="variations">Variations</button>
+                        <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                    </nav>
+
+                    <div class="tab-content active" data-tab-content="hints">
+                        <h4>💡 Hints</h4>
+                        <ul>
+                            <li>Structure: {x, x, x, y, y}.</li>
+                            <li>Two distinct ranks needed (e.g., Kings and Aces). Order of ranks matters (3 Kings, 2
+                                Aces is diff from 3 Aces, 2 Kings).</li>
+                            <li>Choose Rank 1 (for trip), choose 3 suits.</li>
+                            <li>Choose Rank 2 (for pair), choose 2 suits.</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="asked">
+                        <h4>📝 What's Being Asked</h4>
+                        <p>Count valid Full House combinations.</p>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="concept">
+                        <h4>📚 Concepts Used</h4>
+                        <div class="concept-box">
+                            <h5>Card Terminology</h5>
+                            <p>Ranks: 2,3...10,J,Q,K,A (13 total).</p>
+                            <p>Suits: ♣, ♦, ♥, ♠ (4 total).</p>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="solution">
+                        <h4>✍️ Full Solution</h4>
+
+                        <div class="solution-step">
+                            <h5>Step 1: Choose Rank for the Triplet</h5>
+                            <p>Any of 13 ranks can be the triplet. C(13, 1).</p>
+                            <p>Choose 3 suits out of 4 for this rank: C(4, 3).</p>
+                            <p>Ways = 13 × 4 = 52.</p>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Step 2: Choose Rank for the Pair</h5>
+                            <p>Any of remaining 12 ranks. C(12, 1).</p>
+                            <p>Choose 2 suits out of 4: C(4, 2).</p>
+                            <p>Ways = 12 × 6 = 72.</p>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Step 3: Combine</h5>
+                            <div class="formula-box">
+                                Total = 52 × 72 = 3744
+                            </div>
+                        </div>
+
+                        <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                            <strong>Final Answer: 3,744 ways</strong>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="exam">
+                        <h4>🎯 Exam Perspective</h4>
+                        <div class="exam-tip">
+                            <strong>Marks Weight:</strong> 3-4 marks
+                        </div>
+                        <div class="warning-box">
+                            <strong>Mistake:</strong> Choosing 2 ranks simultaneously C(13, 2). This assumes 3 Kings/2
+                            Aces is same as 2 Kings/3 Aces, which is FALSE. The groups are different sizes (3 vs 2), so
+                            order of selection matters.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUESTION 9 -->
+        <div class="question-module">
+            <div class="question-header">
+                <span class="question-number">Q9</span>
+                <div class="question-text">
+                    <h3>Grid Path Counting</h3>
+                    <p>Find number of paths from (0,0) to (6,4) on a grid moving only Right (R) and Up (U). How many
+                        pass through (3,2)?</p>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="question-content">
+                <div class="tabs-container">
+                    <nav class="tabs-nav">
+                        <button class="tab-btn active" data-tab="hints">Hints</button>
+                        <button class="tab-btn" data-tab="asked">What's Asked</button>
+                        <button class="tab-btn" data-tab="concept">Concept</button>
+                        <button class="tab-btn" data-tab="solution">Solution</button>
+                        <button class="tab-btn" data-tab="variations">Variations</button>
+                        <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                    </nav>
+
+                    <div class="tab-content active" data-tab-content="hints">
+                        <h4>💡 Hints</h4>
+                        <ul>
+                            <li>Total steps needed = dx + dy = 6 + 4 = 10.</li>
+                            <li>You must choose exactly 4 steps to be UP (or 6 to be RIGHT).</li>
+                            <li>Constraint: Path passes through A(3,2). Split into (0,0)->(3,2) AND (3,2)->(6,4).</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="asked">
+                        <h4>📝 What's Being Asked</h4>
+                        <p>1. Total monotonic paths.</p>
+                        <p>2. Constrained paths via intermediate point.</p>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="concept">
+                        <h4>📚 Concepts Used</h4>
+                        <div class="concept-box">
+                            <h5>Grid Path Formula</h5>
+                            <p>To go from (0,0) to (m, n), ways = C(m+n, m) or C(m+n, n).</p>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="solution">
+                        <h4>✍️ Full Solution</h4>
+
+                        <div class="solution-step">
+                            <h5>Part 1: Total Paths (Unconstrained)</h5>
+                            <p>m=6, n=4. Total steps = 10.</p>
+                            <div class="formula-box">Ways = C(10, 4) = 210</div>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Part 2: Via (3,2)</h5>
+                            <p><strong>Phase A: (0,0) to (3,2)</strong></p>
+                            <p>steps = 3+2 = 5. Way A = C(5, 2) = 10.</p>
+
+                            <p><strong>Phase B: (3,2) to (6,4)</strong></p>
+                            <p>dx = 6-3 = 3. dy = 4-2 = 2. steps = 5.</p>
+                            <p>Way B = C(5, 2) = 10.</p>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Total Constrained Ways</h5>
+                            <div class="formula-box">Total = 10 × 10 = 100</div>
+                        </div>
+
+                        <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                            <strong>Answer: 100</strong>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="exam">
+                        <h4>🎯 Exam Perspective</h4>
+                        <div class="exam-tip">
+                            <strong>Marks Weight:</strong> 3 marks
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUESTION 10 -->
+        <div class="question-module">
+            <div class="question-header">
+                <span class="question-number">Q10</span>
+                <div class="question-text">
+                    <h3>Derangements (Hat Check)</h3>
+                    <p>4 people check their hats. In how many ways can they carry back hats such that NO ONE gets their
+                        own hat?</p>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="question-content">
+                <div class="tabs-container">
+                    <nav class="tabs-nav">
+                        <button class="tab-btn active" data-tab="hints">Hints</button>
+                        <button class="tab-btn" data-tab="asked">What's Asked</button>
+                        <button class="tab-btn" data-tab="concept">Concept</button>
+                        <button class="tab-btn" data-tab="solution">Solution</button>
+                        <button class="tab-btn" data-tab="variations">Variations</button>
+                        <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                    </nav>
+
+                    <div class="tab-content active" data-tab-content="hints">
+                        <h4>💡 Hints</h4>
+                        <ul>
+                            <li>This is the classic Derangement problem (D_n).</li>
+                            <li>Use formula: D_n = n! [1/0! - 1/1! + 1/2! - ... + (-1)ⁿ/n!]</li>
+                            <li>Or use Inclusion-Exclusion principle manually.</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="asked">
+                        <h4>📝 What's Being Asked</h4>
+                        <p>Number of permutations of {1, 2, 3, 4} such that p(i) ≠ i for all i.</p>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="concept">
+                        <h4>📚 Concepts Used</h4>
+                        <div class="concept-box">
+                            <h5>Derangement Formula</h5>
+                            <p>D(n) ≈ n!/e (closest integer).</p>
+                            <p>Recurrence: D(n) = (n-1) [D(n-1) + D(n-2)].</p>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="solution">
+                        <h4>✍️ Full Solution</h4>
+
+                        <div class="solution-step">
+                            <h5>Method 1: Formula</h5>
+                            <p>For n=4:</p>
+                            <p>D(4) = 4! (1 - 1 + 1/2 - 1/6 + 1/24)</p>
+                            <p>= 24 (1/2 - 1/6 + 1/24)</p>
+                            <p>= 12 - 4 + 1</p>
+                            <div class="formula-box">= 9</div>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Method 2: Listing (Verification)</h5>
+                            <p>If Order is 1234:</p>
+                            <p>Valid: 2143, 2341, 2413...</p>
+                            <p>(Logic: 1 can go to 2, 3, or 4 - 3 options. Then solve reduced problems).</p>
+                        </div>
+
+                        <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                            <strong>Final Answer: 9</strong>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="exam">
+                        <h4>🎯 Exam Perspective</h4>
+                        <div class="exam-tip">
+                            <strong>Marks Weight:</strong> 3 marks
+                        </div>
+                        <div class="exam-tip">
+                            <strong>Memorize:</strong> D(3)=2, D(4)=9, D(5)=44. Saves time!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUESTION 11 -->
+        <div class="question-module">
+            <div class="question-header">
+                <span class="question-number">Q11</span>
+                <div class="question-text">
+                    <h3>Multinomial Theorem</h3>
+                    <p>Find the coefficient of x³y⁴z² in the expansion of (x + y + z)⁹.</p>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="question-content">
+                <div class="tabs-container">
+                    <nav class="tabs-nav">
+                        <button class="tab-btn active" data-tab="hints">Hints</button>
+                        <button class="tab-btn" data-tab="asked">What's Asked</button>
+                        <button class="tab-btn" data-tab="concept">Concept</button>
+                        <button class="tab-btn" data-tab="solution">Solution</button>
+                        <button class="tab-btn" data-tab="variations">Variations</button>
+                        <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                    </nav>
+
+                    <div class="tab-content active" data-tab-content="hints">
+                        <h4>💡 Hints</h4>
+                        <ul>
+                            <li>Check if powers sum to n (3+4+2 = 9). Yes.</li>
+                            <li>Use Multinomial Coefficient formula: n! / (k1! k2! k3!).</li>
+                            <li>This is equivalent to arranging letters xxx, yyyy, zz.</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="asked">
+                        <h4>📝 What's Being Asked</h4>
+                        <p>Coefficient of specific term in multinomial expansion.</p>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="concept">
+                        <h4>📚 Concepts Used</h4>
+                        <div class="concept-box">
+                            <h5>Multinomial Theorem</h5>
+                            <p>Coefficient of x1^k1...xm^km in (x1+...+xm)^n is:</p>
+                            <div class="formula-box">n! / (k1! k2! ... km!)</div>
+                            <p>Provided k1 + k2 + ... + km = n.</p>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="solution">
+                        <h4>✍️ Full Solution</h4>
+
+                        <div class="solution-step">
+                            <h5>Identify Values</h5>
+                            <p>n = 9</p>
+                            <p>k1 (power of x) = 3</p>
+                            <p>k2 (power of y) = 4</p>
+                            <p>k3 (power of z) = 2</p>
+                            <p>Check: 3 + 4 + 2 = 9. Valid.</p>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Calculate Coefficient</h5>
+                            <p>Coef = 9! / (3! × 4! × 2!)</p>
+                            <p>= 362,880 / (6 × 24 × 2)</p>
+                            <p>= 362,880 / 288</p>
+                            <div class="formula-box">= 1260</div>
+                        </div>
+
+                        <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                            <strong>Final Answer: 1260</strong>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="exam">
+                        <h4>🎯 Exam Perspective</h4>
+                        <div class="exam-tip">
+                            <strong>Marks Weight:</strong> 2 marks
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUESTION 12 -->
+        <div class="question-module">
+            <div class="question-header">
+                <span class="question-number">Q12</span>
+                <div class="question-text">
+                    <h3>Inclusion-Exclusion Principle</h3>
+                    <p>Find the number of integers between 1 and 1000 (inclusive) that are divisible by 2 or 3 or 5.</p>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="question-content">
+                <div class="tabs-container">
+                    <nav class="tabs-nav">
+                        <button class="tab-btn active" data-tab="hints">Hints</button>
+                        <button class="tab-btn" data-tab="asked">What's Asked</button>
+                        <button class="tab-btn" data-tab="concept">Concept</button>
+                        <button class="tab-btn" data-tab="solution">Solution</button>
+                        <button class="tab-btn" data-tab="variations">Variations</button>
+                        <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                    </nav>
+
+                    <div class="tab-content active" data-tab-content="hints">
+                        <h4>💡 Hints</h4>
+                        <ul>
+                            <li>Let A = div by 2, B = div by 3, C = div by 5.</li>
+                            <li>Use |A ∪ B ∪ C| = Σ|A| - Σ|A ∩ B| + |A ∩ B ∩ C|.</li>
+                            <li>Count(n, k) = floor(n/k).</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="asked">
+                        <h4>📝 What's Being Asked</h4>
+                        <p>Cardinality of Union of 3 sets.</p>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="concept">
+                        <h4>📚 Concepts Used</h4>
+                        <div class="concept-box">
+                            <h5>Inclusion-Exclusion (3 Sets)</h5>
+                            <p>N(A∪B∪C) = N(A)+N(B)+N(C) - [N(AB)+N(BC)+N(CA)] + N(ABC)</p>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="solution">
+                        <h4>✍️ Full Solution</h4>
+
+                        <div class="solution-step">
+                            <h5>Step 1: Single Sets (Add)</h5>
+                            <p>|2| = floor(1000/2) = 500</p>
+                            <p>|3| = floor(1000/3) = 333</p>
+                            <p>|5| = floor(1000/5) = 200</p>
+                            <p>Sum = 1033</p>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Step 2: Pairwise Intersections (Subtract)</h5>
+                            <p>|2∩3| = |6| = floor(1000/6) = 166</p>
+                            <p>|3∩5| = |15| = floor(1000/15) = 66</p>
+                            <p>|2∩5| = |10| = floor(1000/10) = 100</p>
+                            <p>Sum = 332</p>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Step 3: Triple Intersection (Add)</h5>
+                            <p>|2∩3∩5| = |30| = floor(1000/30) = 33</p>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Final Calculation</h5>
+                            <div class="formula-box">
+                                Total = 1033 - 332 + 33 = 734
+                            </div>
+                        </div>
+
+                        <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                            <strong>Final Answer: 734</strong>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="exam">
+                        <h4>🎯 Exam Perspective</h4>
+                        <div class="exam-tip">
+                            <strong>Marks Weight:</strong> 3 marks
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUESTION 13 -->
+        <div class="question-module">
+            <div class="question-header">
+                <span class="question-number">Q13</span>
+                <div class="question-text">
+                    <h3>Integer Solutions</h3>
+                    <p>Find the number of non-negative integer solutions to x + y + z + w = 20 with x ≥ 1, y ≥ 2, z ≥ 0,
+                        w ≥ 0.</p>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="question-content">
+                <div class="tabs-container">
+                    <nav class="tabs-nav">
+                        <button class="tab-btn active" data-tab="hints">Hints</button>
+                        <button class="tab-btn" data-tab="asked">What's Asked</button>
+                        <button class="tab-btn" data-tab="concept">Concept</button>
+                        <button class="tab-btn" data-tab="solution">Solution</button>
+                        <button class="tab-btn" data-tab="variations">Variations</button>
+                        <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                    </nav>
+
+                    <div class="tab-content active" data-tab-content="hints">
+                        <h4>💡 Hints</h4>
+                        <ul>
+                            <li>Transform variables to remove lower bound constraints.</li>
+                            <li>Let x' = x - 1 (so x' ≥ 0).</li>
+                            <li>Let y' = y - 2 (so y' ≥ 0).</li>
+                            <li>Rewrite equation for new variables and use Stars and Bars.</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="asked">
+                        <h4>📝 What's Being Asked</h4>
+                        <p>Number of solutions to linear Eq with constraints.</p>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="concept">
+                        <h4>📚 Concepts Used</h4>
+                        <div class="concept-box">
+                            <h5>Stars and Bars (Standard Form)</h5>
+                            <p>For x1 + ... + xr = n with xi ≥ 0:</p>
+                            <div class="formula-box">Ways = C(n + r - 1, r - 1)</div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="solution">
+                        <h4>✍️ Full Solution</h4>
+
+                        <div class="solution-step">
+                            <h5>Step 1: Constraint Transformation</h5>
+                            <p>x' = x - 1 => x = x' + 1</p>
+                            <p>y' = y - 2 => y = y' + 2</p>
+                            <p>z' = z, w' = w</p>
+                            <p>Substitute into original eq:</p>
+                            <p>(x' + 1) + (y' + 2) + z' + w' = 20</p>
+                            <p>x' + y' + z' + w' = 17</p>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Step 2: Apply Formula</h5>
+                            <p>n = 17 (new sum)</p>
+                            <p>r = 4 (variables)</p>
+                            <p>Ways = C(17 + 4 - 1, 4 - 1)</p>
+                            <p>= C(20, 3)</p>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Calculation</h5>
+                            <div class="formula-box">
+                                = (20 × 19 × 18) / (3 × 2 × 1)<br>
+                                = 6840 / 6<br>
+                                = 1140
+                            </div>
+                        </div>
+
+                        <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                            <strong>Final Answer: 1140</strong>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="exam">
+                        <h4>🎯 Exam Perspective</h4>
+                        <div class="exam-tip">
+                            <strong>Marks Weight:</strong> 3 marks
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUESTION 14 -->
+        <div class="question-module">
+            <div class="question-header">
+                <span class="question-number">Q14</span>
+                <div class="question-text">
+                    <h3>Matching Shoes Problem</h3>
+                    <p>A closet contains 10 pairs of shoes. If 4 shoes are selected at random, find the number of ways
+                        to select them such that there is (i) No making pair (ii) Exactly one matching pair.</p>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="question-content">
+                <div class="tabs-container">
+                    <nav class="tabs-nav">
+                        <button class="tab-btn active" data-tab="hints">Hints</button>
+                        <button class="tab-btn" data-tab="asked">What's Asked</button>
+                        <button class="tab-btn" data-tab="concept">Concept</button>
+                        <button class="tab-btn" data-tab="solution">Solution</button>
+                        <button class="tab-btn" data-tab="variations">Variations</button>
+                        <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                    </nav>
+
+                    <div class="tab-content active" data-tab-content="hints">
+                        <h4>💡 Hints</h4>
+                        <ul>
+                            <li>Think in terms of "Pairs" first, then "Left/Right".</li>
+                            <li>(i) No pair: Select 4 distinct pairs, then pick L or R from each.</li>
+                            <li>(ii) One pair: Select 1 pair (take both), then select 2 other distinct pairs and picking
+                                1 from each.</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="asked">
+                        <h4>📝 What's Being Asked</h4>
+                        <p>Subset selection constraints from paired set.</p>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="concept">
+                        <h4>📚 Concepts Used</h4>
+                        <div class="concept-box">
+                            <h5>Constructive Counting</h5>
+                            <p>Build the selection step-by-step.</p>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="solution">
+                        <h4>✍️ Full Solution</h4>
+
+                        <div class="solution-step">
+                            <h5>Total Shoes: 20 (10 pairs)</h5>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>(i) No Matching Pair</h5>
+                            <ol>
+                                <li>Select 4 distinct pairs from 10: C(10, 4)</li>
+                                <li>From each pair, choose Left or Right (2 options): 2⁴</li>
+                            </ol>
+                            <div class="formula-box">
+                                Ways = C(10, 4) × 16 = 210 × 16 = 3360
+                            </div>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>(ii) Exactly One Matching Pair</h5>
+                            <ol>
+                                <li>Select 1 pair to be complete: C(10, 1) ways. (2 shoes used)</li>
+                                <li>Need 2 more shoes from remaining 9 pairs with NO matches.</li>
+                                <li>Select 2 pairs from 9: C(9, 2).</li>
+                                <li>Select L or R from each: 2².</li>
+                            </ol>
+                            <div class="formula-box">
+                                Ways = 10 × 36 × 4 = 1440
+                            </div>
+                        </div>
+
+                        <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                            <strong>Answers: (i) 3360, (ii) 1440</strong>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="exam">
+                        <h4>🎯 Exam Perspective</h4>
+                        <div class="exam-tip">
+                            <strong>Marks Weight:</strong> 4 marks
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUESTION 15 -->
+        <div class="question-module">
+            <div class="question-header">
+                <span class="question-number">Q15</span>
+                <div class="question-text">
+                    <h3>Elevator Problem</h3>
+                    <p>An elevator starts with 7 passengers and stops at 10 floors. Find the probability that no two
+                        passengers get off at the same floor.</p>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="question-content">
+                <div class="tabs-container">
+                    <nav class="tabs-nav">
+                        <button class="tab-btn active" data-tab="hints">Hints</button>
+                        <button class="tab-btn" data-tab="asked">What's Asked</button>
+                        <button class="tab-btn" data-tab="concept">Concept</button>
+                        <button class="tab-btn" data-tab="solution">Solution</button>
+                        <button class="tab-btn" data-tab="variations">Variations</button>
+                        <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                    </nav>
+
+                    <div class="tab-content active" data-tab-content="hints">
+                        <h4>💡 Hints</h4>
+                        <ul>
+                            <li>Total Ways: Each passenger has 10 choices. 10⁷.</li>
+                            <li>Favorable Ways: Each passenger chooses a DISTINCT floor. This is a Permutation problem.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="asked">
+                        <h4>📝 What's Being Asked</h4>
+                        <p>P(All passengers choose distinct floors).</p>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="concept">
+                        <h4>📚 Concepts Used</h4>
+                        <div class="concept-box">
+                            <h5>Classic Probability</h5>
+                            <p>P = Favorable / Total</p>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="solution">
+                        <h4>✍️ Full Solution</h4>
+
+                        <div class="solution-step">
+                            <h5>Step 1: Total Outcomes</h5>
+                            <p>Passenger 1: 10 choices</p>
+                            <p>Passenger 2: 10 choices... etc.</p>
+                            <p>Total = 10⁷ = 10,000,000.</p>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Step 2: Favorable Outcomes</h5>
+                            <p>Passenger 1: 10 choices</p>
+                            <p>Passenger 2: 9 choices (cannot match P1)</p>
+                            <p>...</p>
+                            <p>Passenger 7: 4 choices</p>
+                            <p>Favorable = P(10, 7) = 10×9×8×7×6×5×4 = 604,800.</p>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Step 3: Probability</h5>
+                            <div class="formula-box">
+                                P = 604,800 / 10,000,000 = 0.06048
+                            </div>
+                        </div>
+
+                        <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                            <strong>Answer: ~6%</strong>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="exam">
+                        <h4>🎯 Exam Perspective</h4>
+                        <div class="exam-tip">
+                            <strong>Marks Weight:</strong> 2 marks
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUESTION 16 -->
+        <div class="question-module">
+            <div class="question-header">
+                <span class="question-number">Q16</span>
+                <div class="question-text">
+                    <h3>MISSISSIPPI (Non-Adjacent)</h3>
+                    <p>In how many ways can the letters of MISSISSIPPI be arranged so that no two S's are next to each
+                        other?</p>
+                </div>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="question-content">
+                <div class="tabs-container">
+                    <nav class="tabs-nav">
+                        <button class="tab-btn active" data-tab="hints">Hints</button>
+                        <button class="tab-btn" data-tab="asked">What's Asked</button>
+                        <button class="tab-btn" data-tab="concept">Concept</button>
+                        <button class="tab-btn" data-tab="solution">Solution</button>
+                        <button class="tab-btn" data-tab="variations">Variations</button>
+                        <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                    </nav>
+
+                    <div class="tab-content active" data-tab-content="hints">
+                        <h4>💡 Hints</h4>
+                        <ul>
+                            <li>Same as Question 3 (Round Table Gaps).</li>
+                            <li>Arrange Non-S letters first: M, I, I, I, I, P, P.</li>
+                            <li>Identify gaps between them.</li>
+                            <li>Place the 4 S's into the gaps.</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="asked">
+                        <h4>📝 What's Being Asked</h4>
+                        <p>Permutations with separation constraint on identical items.</p>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="concept">
+                        <h4>📚 Concepts Used</h4>
+                        <div class="concept-box">
+                            <h5>Gap Method (Identical Items)</h5>
+                            <p>1. Permute Non-Target (N) items: Ways A.</p>
+                            <p>2. Choose k gaps for Target items: C(spaces, k).</p>
+                            <p>Total = A × C(spaces, k).</p>
+                            <p>(Note: Since S's are identical, we just CHOOSE gaps, we don't arrange them).</p>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="solution">
+                        <h4>✍️ Full Solution</h4>
+
+                        <div class="solution-step">
+                            <h5>Letters Analysis</h5>
+                            <p>S: 4 (Target)</p>
+                            <p>Non-S: {M:1, I:4, P:2}. Total 7.</p>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Step 1: Arrange Non-S</h5>
+                            <p>Arrange {M, I, I, I, I, P, P}:</p>
+                            <p>Ways = 7! / (4! 2! 1!) = 5040 / (24 × 2) = 105.</p>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Step 2: Place S's in Gaps</h5>
+                            <p>7 letters create 8 gaps: _ X _ X _ X _ X _ X _ X _ X _</p>
+                            <p>We need to place 4 identical S's in 8 gaps.</p>
+                            <p>Ways = C(8, 4) = 70.</p>
+                        </div>
+
+                        <div class="solution-step">
+                            <h5>Total Ways</h5>
+                            <div class="formula-box">
+                                Total = 105 × 70 = 7350
+                            </div>
+                        </div>
+
+                        <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                            <strong>Final Answer: 7350</strong>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab-content="exam">
+                        <h4>🎯 Exam Perspective</h4>
+                        <div class="exam-tip">
+                            <strong>Marks Weight:</strong> 4 marks
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer" style="margin-top: 4rem;">
+            <p>Tutorial Sheet 2 – Combinatorics & Probability</p>
+            <p class="footer-note">Count twice, calculate once.</p>
+            <a href="index.html" class="back-btn" style="margin-top: 1rem;">← Back to Portal</a>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

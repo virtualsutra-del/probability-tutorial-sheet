@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Sheet 3 – Probability Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="tutorial-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code&display=swap"
+        rel="stylesheet">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+
+<body>
+    <div class="scroll-progress"></div>
+    <div class="container tutorial-page">
+        <header class="tutorial-header">
+            <a href="index.html" class="back-btn">← Back to Portal</a>
+            <div class="tutorial-title-section">
+                <h1>Tutorial Sheet 3</h1>
+                <h2>Random Variables</h2>
+                <p class="tutorial-subtitle">13 Problems Solved</p>
+            </div>
+        </header>
+
+        <div class="questions-list" style="margin-top: 2rem;">
+            <!-- QUESTION 1 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q1</span>
+                    <div class="question-text">
+                        <h3>Classification of Random Variables</h3>
+                        <p>Classify the following random variables as discrete or continuous:
+                            (a) Number of items in a batch.
+                            (b) Weight of a cereal box.
+                            (c) Number of phone calls per hour.
+                            (d) Temperature in a room.
+                            (e) Time spent waiting for a bus.</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="asked">What's Asked</button>
+                            <button class="tab-btn" data-tab="concept">Concept</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                            <button class="tab-btn" data-tab="variations">Variations</button>
+                            <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <ul>
+                                <li>Discrete: Countable outcomes (0, 1, 2...).</li>
+                                <li>Continuous: Measureable values on a range (10.5, 10.55...).</li>
+                                <li>Can there be any value in an interval? If yes, it's likely continuous.</li>
+                            </ul>
+                        </div>
+                        <div class="tab-content" data-tab-content="asked">
+                            <h4>📝 What's Being Asked</h4>
+                            <p>Identify whether the random variable outcomes are countable or fall on a continuous
+                                scale.</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="concept">
+                            <h4>📚 Concepts Used</h4>
+                            <div class="concept-box">
+                                <h5>Definitions</h5>
+                                <ul>
+                                    <li><strong>Discrete:</strong> Range is finite or countably infinite.</li>
+                                    <li><strong>Continuous:</strong> Range is an interval.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <div class="solution-step">
+                                <h5>(a) Number of items, (c) Number of calls</h5>
+                                <p>These are <strong>Discrete</strong> as they represent counts.</p>
+                            </div>
+                            <div class="solution-step">
+                                <h5>(b) Weight, (d) Temp, (e) Time</h5>
+                                <p>These are <strong>Continuous</strong> as they represent physical measurements.</p>
+                            </div>
+                        </div>
+                        <div class="tab-content" data-tab-content="variations">
+                            <h4>🔄 Variations</h4>
+                            <p>Testing if the sum of two discrete variables is always discrete (Yes).</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="exam">
+                            <h4>🎯 Exam Perspective</h4>
+                            <div class="exam-tip">Commonly worth 1-2 marks. Don't waste time on long explanations.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 2 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q2</span>
+                    <div class="question-text">
+                        <h3>CDF to PMF Conversion</h3>
+                        <p>Find the PMF from this CDF: \( F(x) = 0 \) for \( x < 0 \); \( 0.2 \) for \( 0 \le x < 1 \);
+                                \( 0.5 \) for \( 1 \le x < 2 \); \( 0.8 \) for \( 2 \le x < 3 \); \( 1 \) for \( x \ge 3
+                                \).</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="concept">Concept</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                            <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>PMF at x is the jump size in CDF at x: \( P(X=x) = F(x) - F(x^-) \).</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="concept">
+                            <h4>📚 Concepts Used</h4>
+                            <p>In a discrete distribution, the CDF is a step function. The probability at a point is the
+                                "height of the step" at that location.</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <ul>
+                                <li>\( P(X=0) = F(0) - F(0^-) = 0.2 - 0 = 0.2 \)</li>
+                                <li>\( P(X=1) = F(1) - F(0) = 0.5 - 0.2 = 0.3 \)</li>
+                                <li>\( P(X=2) = F(2) - F(1) = 0.8 - 0.5 = 0.3 \)</li>
+                                <li>\( P(X=3) = F(3) - F(2) = 1.0 - 0.8 = 0.2 \)</li>
+                            </ul>
+                            <p>Verification Check: \( 0.2 + 0.3 + 0.3 + 0.2 = 1.0 \). Valid PMF.</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="exam">
+                            <h4>🎯 Exam Perspective</h4>
+                            <div class="exam-tip">Label the PMF clearly as a set of pairs or a piecewise function.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 3 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q3</span>
+                    <div class="question-text">
+                        <h3>Expectation and Variance</h3>
+                        <p>For a fair coin tossed twice, find \( E[X] \) and \( Var(X) \) where X is the number of
+                            heads.</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="concept">Concept</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>PMF: \( P(0)=0.25, P(1)=0.5, P(2)=0.25 \).</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="concept">
+                            <h4>📚 Concepts Used</h4>
+                            <p>\( E[X] = \sum x P(x) \)</p>
+                            <p>\( Var(X) = E[X^2] - (E[X])^2 \)</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <p>\( E[X] = 0(0.25) + 1(0.5) + 2(0.25) = 1.0 \)</p>
+                            <p>\( E[X^2] = 0^2(0.25) + 1^2(0.5) + 2^2(0.25) = 1.5 \)</p>
+                            <p>\( Var(X) = 1.5 - (1)^2 = 0.5 \)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 4 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q4</span>
+                    <div class="question-text">
+                        <h3>Proof: E[X²] ≥ (E[X])²</h3>
+                        <p>Prove that for any random variable X, \( E[X^2] \ge (E[X])^2 \). When does equality hold?</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="concept">Concept</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                            <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Think about the physical meaning of variance. Can it be negative?</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="concept">
+                            <h4>📚 Concepts Used</h4>
+                            <p>The squared difference from the mean \( (X - \mu)^2 \) is always non-negative. Therefore,
+                                its average (Mean Squared Deviation) must be non-negative.</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <p>Let \( \mu = E[X] \). Consider the variance:</p>
+                            <p>\( Var(X) = E[(X - \mu)^2] \)</p>
+                            <p>Because \( (X - \mu)^2 \ge 0 \) for any real value of X, the expectation of this
+                                non-negative variable must be \( \ge 0 \).</p>
+                            <p>\( E[X^2 - 2X\mu + \mu^2] \ge 0 \)</p>
+                            <p>\( E[X^2] - 2\mu E[X] + \mu^2 \ge 0 \)</p>
+                            <p>\( E[X^2] - 2\mu^2 + \mu^2 \ge 0 \implies E[X^2] - \mu^2 \ge 0 \)</p>
+                            <p>\( E[X^2] \ge (E[X])^2 \)</p>
+                            <p><strong>Equality:</strong> Holds when \( Var(X) = 0 \), which implies X is a constant.
+                            </p>
+                        </div>
+                        <div class="tab-content" data-tab-content="exam">
+                            <h4>🎯 Exam Perspective</h4>
+                            <div class="exam-tip">This is a special case of Jensen's Inequality for the convex function
+                                \( g(x) = x^2 \). Mentioning this gains bonus points in competitive exams.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 5 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q5</span>
+                    <div class="question-text">
+                        <h3>Normalization & Probability</h3>
+                        <p>Find c such that \( f(x) = cx^2 \) for \( 0 < x < 3 \) is a PDF. Calculate \( P(X> 1) \).</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="asked">What's Asked</button>
+                            <button class="tab-btn" data-tab="concept">Concept</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                            <button class="tab-btn" data-tab="variations">Variations</button>
+                            <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <ul>
+                                <li>Integrate \( f(x) \) from 0 to 3 and set the result equal to 1.</li>
+                                <li>The probability \( P(X > 1) \) is the integral of the PDF from 1 to 3.</li>
+                                <li>Remember that \( f(x) = 0 \) outside the range (0, 3).</li>
+                            </ul>
+                        </div>
+                        <div class="tab-content" data-tab-content="asked">
+                            <h4>📝 What's Being Asked</h4>
+                            <p>This problem asks for two things:</p>
+                            <ol>
+                                <li>The value of the constant \( c \) that makes the function a valid Probability
+                                    Density Function (PDF).</li>
+                                <li>The probability that the random variable \( X \) takes a value greater than 1.</li>
+                            </ol>
+                        </div>
+                        <div class="tab-content" data-tab-content="concept">
+                            <h4>📚 Concepts Used</h4>
+                            <div class="concept-box">
+                                <h5>PDF Normalization Property</h5>
+                                <p>For any valid PDF \( f(x) \):</p>
+                                <div class="formula-box">\( \int_{-\infty}^{\infty} f(x) dx = 1 \)</div>
+                            </div>
+                            <div class="concept-box">
+                                <h5>Probability as Integral</h5>
+                                <p>The probability that \( X \) falls in an interval [a, b] is:</p>
+                                <div class="formula-box">\( P(a \le X \le b) = \int_{a}^{b} f(x) dx \)</div>
+                            </div>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <div class="solution-step">
+                                <h5>Step 1: Finding the constant \( c \)</h5>
+                                <p>We set the total area under the curve to 1:</p>
+                                <p>\( \int_{0}^{3} cx^2 dx = 1 \)</p>
+                                <p>\( c [x^3/3]_0^3 = 1 \)</p>
+                                <p>\( c [27/3 - 0] = 1 \implies 9c = 1 \implies c = 1/9 \).</p>
+                            </div>
+                            <div class="solution-step">
+                                <h5>Step 2: Calculating \( P(X > 1) \)</h5>
+                                <p>Since the variable only exists up to 3:</p>
+                                <p>\( P(X > 1) = \int_1^3 \frac{1}{9}x^2 dx \)</p>
+                                <p>\( = \frac{1}{9} [x^3/3]_1^3 = \frac{1}{27}(3^3 - 1^3) = \frac{1}{27}(27-1) = 26/27
+                                    \).</p>
+                                <p>Result: \( 26/27 \approx 0.963 \).</p>
+                            </div>
+                        </div>
+                        <div class="tab-content" data-tab-content="variations">
+                            <h4>🔄 Variations</h4>
+                            <ul>
+                                <li><strong>Find the CDF:</strong> \( F(x) = \int_0^x (1/9)t^2 dt = x^3/27 \) for \( 0
+                                    \le x \le 3 \).</li>
+                                <li><strong>Find Expectation:</strong> \( E[X] = \int_0^3 x(x^2/9) dx = [x^4/36]_0^3 =
+                                    81/36 = 2.25 \).</li>
+                            </ul>
+                        </div>
+                        <div class="tab-content" data-tab-content="exam">
+                            <h4>🎯 Exam Perspective</h4>
+                            <div class="exam-tip">Always check if the final probability is between 0 and 1. If you get
+                                something like 1.2, you likely made an integration error or used wrong limits.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 6 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q6</span>
+                    <div class="question-text">
+                        <h3>Exponential Waiting Time</h3>
+                        <p>The time between arrivals at a service desk follows an exponential distribution with mean 10
+                            minutes. Find the probability that the next arrival takes more than 15 minutes.</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="asked">What's Asked</button>
+                            <button class="tab-btn" data-tab="concept">Concept</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                            <button class="tab-btn" data-tab="variations">Variations</button>
+                            <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <ul>
+                                <li>For Exponential distribution, \( \text{Mean} = 1/\lambda \).</li>
+                                <li>Parameter \( \lambda \) represents the "rate" of arrivals.</li>
+                                <li>Use the survival function formula: \( P(X > x) = e^{-\lambda x} \).</li>
+                            </ul>
+                        </div>
+                        <div class="tab-content" data-tab-content="asked">
+                            <h4>📝 What's Being Asked</h4>
+                            <p>Given the average (mean) waiting time is 10 minutes, what is the likelihood that you'll
+                                have to wait longer than 15 minutes for the next person to arrive?</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="concept">
+                            <h4>📚 Concepts Used</h4>
+                            <div class="concept-box">
+                                <h5>Exponential Distribution</h5>
+                                <p>PDF: \( f(x) = \lambda e^{-\lambda x} \) for \( x \ge 0 \)</p>
+                                <p>Relationship: \( E[X] = 1/\lambda \)</p>
+                            </div>
+                            <div class="concept-box">
+                                <h5>Survival Function</h5>
+                                <p>Instead of integrating the PDF repeatedly, remember that the probability of "more
+                                    than x" is:</p>
+                                <div class="formula-box">\( P(X > x) = 1 - F(x) = e^{-\lambda x} \)</div>
+                            </div>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <div class="solution-step">
+                                <h5>Step 1: Determine the rate parameter \( \lambda \)</h5>
+                                <p>Given Mean (\( \mu \)) = 10 minutes.</p>
+                                <p>Since \( \mu = 1/\lambda \), we have \( 10 = 1/\lambda \implies \lambda = 0.1 \) per
+                                    minute.</p>
+                            </div>
+                            <div class="solution-step">
+                                <h5>Step 2: Calculate the probability \( P(X > 15) \)</h5>
+                                <p>Using the survival function:</p>
+                                <p>\( P(X > 15) = e^{-\lambda \cdot 15} \)</p>
+                                <p>\( = e^{-0.1 \times 15} = e^{-1.5} \)</p>
+                                <p>Calculating the value: \( e^{-1.5} \approx 0.2231 \).</p>
+                                <p><strong>Result: Roughly 22.3% chance of waiting over 15 minutes.</strong></p>
+                            </div>
+                        </div>
+                        <div class="tab-content" data-tab-content="variations">
+                            <h4>🔄 Variations</h4>
+                            <ul>
+                                <li><strong>Probability of waiting less than 5 minutes:</strong> \( P(X \le 5) = 1 -
+                                    e^{-0.1 \times 5} = 1 - e^{-0.5} \approx 0.393 \).</li>
+                                <li><strong>Conditional Probability (Memoryless):</strong> What is \( P(X > 25 | X > 10)
+                                    \)? It is simply \( P(X > 15) = 0.223 \).</li>
+                            </ul>
+                        </div>
+                        <div class="tab-content" data-tab-content="exam">
+                            <h4>🎯 Exam Perspective</h4>
+                            <div class="exam-tip">Calculators are usually allowed. If not, leaving the answer as \(
+                                e^{-1.5} \) is perfectly acceptable and often preferred for full marks.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 7 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q7</span>
+                    <div class="question-text">
+                        <h3>Mean of Poisson Distribution</h3>
+                        <p>Show that the expected value of a Poisson random variable with parameter \( \lambda \) is \(
+                            \lambda \).</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="asked">What's Asked</button>
+                            <button class="tab-btn" data-tab="concept">Concept</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                            <button class="tab-btn" data-tab="variations">Variations</button>
+                            <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <ul>
+                                <li>Definition of Expectation: \( E[X] = \sum x P(x) \).</li>
+                                <li>For Poisson, the sum starts at \( x = 0 \), but the first term is zero.</li>
+                                <li>Factor out \( \lambda e^{-\lambda} \) from the sum.</li>
+                            </ul>
+                        </div>
+                        <div class="tab-content" data-tab-content="asked">
+                            <h4>📝 What's Being Asked</h4>
+                            <p>Prove mathematically that if \( X \sim \text{Poisson}(\lambda) \), then its mean (average
+                                value) is exactly the parameter \( \lambda \).</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="concept">
+                            <h4>📚 Concepts Used</h4>
+                            <div class="concept-box">
+                                <h5>Poisson PMF</h5>
+                                <div class="formula-box">\( P(X=x) = \frac{e^{-\lambda} \lambda^x}{x!} \) for \( x=0, 1,
+                                    2, \dots \)</div>
+                            </div>
+                            <div class="concept-box">
+                                <h5>Taylor Series Expansion</h5>
+                                <p>The exponential function can be written as a series:</p>
+                                <div class="formula-box">\( e^\lambda = \sum_{k=0}^{\infty} \frac{\lambda^k}{k!} \)
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <div class="solution-step">
+                                <h5>Step 1: Write the definition</h5>
+                                <p>\( E[X] = \sum_{x=0}^{\infty} x \frac{e^{-\lambda} \lambda^x}{x!} \)</p>
+                                <p>The \( x=0 \) term is 0, so we start the sum at \( x=1 \).</p>
+                            </div>
+                            <div class="solution-step">
+                                <h5>Step 2: Simplify the factorial</h5>
+                                <p>Note that \( x/x! = 1/(x-1)! \)</p>
+                                <p>\( E[X] = e^{-\lambda} \sum_{x=1}^{\infty} \frac{\lambda^x}{(x-1)!} \)</p>
+                            </div>
+                            <div class="solution-step">
+                                <h5>Step 3: Factor out the parameter</h5>
+                                <p>Let \( k = x-1 \). As \( x \) goes from 1 to \( \infty \), \( k \) goes from 0 to \(
+                                    \infty \).</p>
+                                <p>\( E[X] = \lambda e^{-\lambda} \sum_{k=0}^{\infty} \frac{\lambda^{k}}{k!} \)</p>
+                                <p>The sum is exactly \( e^\lambda \).</p>
+                                <p>Therefore, \( E[X] = \lambda e^{-\lambda} (e^\lambda) = \lambda \cdot e^0 = \lambda
+                                    \).</p>
+                            </div>
+                        </div>
+                        <div class="tab-content" data-tab-content="variations">
+                            <h4>🔄 Variations</h4>
+                            <ul>
+                                <li><strong>Variance of Poisson:</strong> Show that \( Var(X) = \lambda \). Requires
+                                    finding \( E[X(X-1)] \) first.</li>
+                                <li><strong>Poisson Approximation:</strong> Realize that Binomial(\( n, p \)) approaches
+                                    Poisson(\( np \)) as \( n \to \infty \) and \( p \to 0 \).</li>
+                            </ul>
+                        </div>
+                        <div class="tab-content" data-tab-content="exam">
+                            <h4>🎯 Exam Perspective</h4>
+                            <div class="exam-tip">This proof is a "bread and butter" question for 5 marks. Practice
+                                writing it cleanly without skipping the factorial simplification step.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 8 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q8</span>
+                    <div class="question-text">
+                        <h3>Memoryless Property</h3>
+                        <p>If X is exponentially distributed with parameter \( \lambda \), prove that \( P(X > s+t | X >
+                            s) = P(X > t) \).</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="asked">What's Asked</button>
+                            <button class="tab-btn" data-tab="concept">Concept</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                            <button class="tab-btn" data-tab="variations">Variations</button>
+                            <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <ul>
+                                <li>Use the definition of conditional probability: \( P(A|B) = \frac{P(A \cap B)}{P(B)}
+                                    \).</li>
+                                <li>Note that the event \( X > s+t \) is a subset of \( X > s \) because \( t > 0 \).
+                                </li>
+                                <li>The survival function is \( P(X > x) = e^{-\lambda x} \).</li>
+                            </ul>
+                        </div>
+                        <div class="tab-content" data-tab-content="asked">
+                            <h4>📝 What's Being Asked</h4>
+                            <p>This is a formal proof of the "Memoryless Property." It asks you to show that given a
+                                process has already lasted \( s \) units of time, the probability it lasts for at least
+                                \( t \) more units is the same as the probability it would last \( t \) units starting
+                                from scratch.</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="concept">
+                            <h4>📚 Concepts Used</h4>
+                            <div class="concept-box">
+                                <h5>Survival Function</h5>
+                                <p>For the exponential distribution:</p>
+                                <div class="formula-box">\( P(X > x) = e^{-\lambda x} \)</div>
+                            </div>
+                            <div class="concept-box">
+                                <h5>Conditional Probability</h5>
+                                <div class="formula-box">\( P(X > s+t | X > s) = \frac{P(X > s+t \cap X > s)}{P(X > s)}
+                                    \)</div>
+                            </div>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <div class="solution-step">
+                                <h5>Step 1: Simplify the intersection</h5>
+                                <p>If \( X > s+t \), then \( X \) is surely greater than \( s \) (since \( t > 0 \)).
+                                </p>
+                                <p>Therefore, \( (X > s+t) \cap (X > s) \) is simply the event \( X > s+t \).</p>
+                            </div>
+                            <div class="solution-step">
+                                <h5>Step 2: Apply the formula</h5>
+                                <p>\( P(X > s+t | X > s) = \frac{P(X > s+t)}{P(X > s)} \)</p>
+                            </div>
+                            <div class="solution-step">
+                                <h5>Step 3: Substitute the survival functions</h5>
+                                <p>\( = \frac{e^{-\lambda(s+t)}}{e^{-\lambda s}} \)</p>
+                                <p>\( = \frac{e^{-\lambda s} \cdot e^{-\lambda t}}{e^{-\lambda s}} \)</p>
+                                <p>\( = e^{-\lambda t} \)</p>
+                                <p>This is exactly \( P(X > t) \). Proof complete.</p>
+                            </div>
+                        </div>
+                        <div class="tab-content" data-tab-content="variations">
+                            <h4>🔄 Variations</h4>
+                            <ul>
+                                <li><strong>Discrete Memoryless:</strong> The Geometric distribution is the only
+                                    discrete distribution with this property.</li>
+                                <li><strong>Application:</strong> If a lightbulb has been working for 100 hours, and its
+                                    failure follows an exponential distribution, the probability it lasts another 50
+                                    hours is the same as it lasting 50 hours when brand new.</li>
+                            </ul>
+                        </div>
+                        <div class="tab-content" data-tab-content="exam">
+                            <h4>🎯 Exam Perspective</h4>
+                            <div class="exam-tip">This property is often used to simplify complex reliability problems.
+                                If you see "Exponential" and "Conditional Probability" together, look for a way to apply
+                                this property.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 9 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q9</span>
+                    <div class="question-text">
+                        <h3>Bernoulli to Binomial</h3>
+                        <p>Explain the relationship between Bernoulli and Binomial random variables. How do their
+                            expectations relate?</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="asked">What's Asked</button>
+                            <button class="tab-btn" data-tab="concept">Concept</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                            <button class="tab-btn" data-tab="variations">Variations</button>
+                            <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <ul>
+                                <li>A Bernoulli trial is a single "yes/no" experiment.</li>
+                                <li>A Binomial variable counts total "yes" outcomes in \( n \) trials.</li>
+                                <li>Expectation follows the rule of linearity: \( E[A+B] = E[A] + E[B] \).</li>
+                            </ul>
+                        </div>
+                        <div class="tab-content" data-tab-content="asked">
+                            <h4>📝 What's Being Asked</h4>
+                            <p>The problem asks for an explanation of how these two distributions are connected and a
+                                derivation of the Binomial mean using Bernoulli trials.</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="concept">
+                            <h4>📚 Concepts Used</h4>
+                            <div class="concept-box">
+                                <h5>Bernoulli(p)</h5>
+                                <p>Outcomes: 1 (success) with prob \( p \), 0 (failure) with prob \( 1-p \).</p>
+                                <p>\( E[X_i] = 1(p) + 0(1-p) = p \).</p>
+                            </div>
+                            <div class="concept-box">
+                                <h5>Binomial(n, p)</h5>
+                                <p>Definition: The sum of \( n \) independent and identically distributed (i.i.d.)
+                                    Bernoulli(p) trials.</p>
+                                <div class="formula-box">\( X = \sum_{i=1}^n X_i \)</div>
+                            </div>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <div class="solution-step">
+                                <h5>Relationship</h5>
+                                <p>A Binomial distribution models the number of successes in a fixed number of
+                                    independent Bernoulli trials, each with the same probability of success \( p \).</p>
+                            </div>
+                            <div class="solution-step">
+                                <h5>Expectation Derivation</h5>
+                                <p>Let \( X_1, X_2, \dots, X_n \) be Bernoulli trials.</p>
+                                <p>The total number of successes is \( X = X_1 + X_2 + \dots + X_n \).</p>
+                                <p>By the <strong>Linearity of Expectation</strong>:</p>
+                                <p>\( E[X] = E[X_1 + X_2 + \dots + X_n] \)</p>
+                                <p>\( = E[X_1] + E[X_2] + \dots + E[X_n] \)</p>
+                                <p>\( = p + p + \dots + p \) (total of \( n \) terms)</p>
+                                <p>\( = np \).</p>
+                            </div>
+                        </div>
+                        <div class="tab-content" data-tab-content="variations">
+                            <h4>🔄 Variations</h4>
+                            <ul>
+                                <li><strong>Variance Relationship:</strong> Since trials are independent, \( Var(X) =
+                                    \sum Var(X_i) = n(p(1-p)) = npq \).</li>
+                                <li><strong>Multinomial:</strong> Extension to trials with more than two possible
+                                    outcomes.</li>
+                            </ul>
+                        </div>
+                        <div class="tab-content" data-tab-content="exam">
+                            <h4>🎯 Exam Perspective</h4>
+                            <div class="exam-tip">Avoid trying to derive the mean of a Binomial variable using the
+                                factorial-sum method (\( \sum x \cdot C(n,x) \dots \)) unless specifically asked. The
+                                sum-of-Bernoulli method shown here is much faster and less prone to errors.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 10 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q10</span>
+                    <div class="question-text">
+                        <h3>Discrete Uniform Distribution</h3>
+                        <p>Let X follow a discrete uniform distribution on the set {1, 2, ..., n}. Find its mean.</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="asked">What's Asked</button>
+                            <button class="tab-btn" data-tab="concept">Concept</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                            <button class="tab-btn" data-tab="variations">Variations</button>
+                            <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <ul>
+                                <li>In a uniform distribution, every outcome is equally likely.</li>
+                                <li>Probability of each outcome is \( 1/n \).</li>
+                                <li>The sum of first \( n \) integers is \( n(n+1)/2 \).</li>
+                            </ul>
+                        </div>
+                        <div class="tab-content" data-tab-content="asked">
+                            <h4>📝 What's Being Asked</h4>
+                            <p>Find the average value (mathematical expectation) of a random variable that can take any
+                                integer from 1 to \( n \) with equal probability.</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="concept">
+                            <h4>📚 Concepts Used</h4>
+                            <div class="concept-box">
+                                <h5>Uniform PMF</h5>
+                                <div class="formula-box">\( P(X=x) = 1/n \) for \( x \in \{1, 2, \dots, n\} \)</div>
+                            </div>
+                            <div class="concept-box">
+                                <h5>Arithmetic Progression</h5>
+                                <p>Sum of sequence: \( \sum_{i=1}^n i = \frac{n(n+1)}{2} \)</p>
+                            </div>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <div class="solution-step">
+                                <h5>Expectation Formula</h5>
+                                <p>\( E[X] = \sum_{x=1}^n x \cdot P(X=x) \)</p>
+                            </div>
+                            <div class="solution-step">
+                                <h5>Calculation</h5>
+                                <p>\( E[X] = \sum_{x=1}^n x \cdot \frac{1}{n} \)</p>
+                                <p>Factor out the constant \( 1/n \):</p>
+                                <p>\( E[X] = \frac{1}{n} \sum_{x=1}^n x \)</p>
+                                <p>Substitute the sum formula:</p>
+                                <p>\( E[X] = \frac{1}{n} \cdot \frac{n(n+1)}{2} \)</p>
+                                <p>\( E[X] = \frac{n+1}{2} \).</p>
+                            </div>
+                        </div>
+                        <div class="tab-content" data-tab-content="variations">
+                            <h4>🔄 Variations</h4>
+                            <ul>
+                                <li><strong>Set {0, 1, ..., n}:</strong> If the set includes 0, mean becomes \( n/2 \).
+                                </li>
+                                <li><strong>Variance:</strong> The variance is \( \frac{n^2-1}{12} \).</li>
+                            </ul>
+                        </div>
+                        <div class="tab-content" data-tab-content="exam">
+                            <h4>🎯 Exam Perspective</h4>
+                            <div class="exam-tip">This result is simply the arithmetic mean of the first and last
+                                values. For a set {a, b}, the mean is \( (a+b)/2 \). Remember this for quick
+                                multiple-choice checks!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 11 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q11</span>
+                    <div class="question-text">
+                        <h3>Geometric Mean (First Success)</h3>
+                        <p>A hunter has a probability of 0.4 of hitting a bird. He shoots until he hits it. Find the
+                            expected number of shots.</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="asked">What's Asked</button>
+                            <button class="tab-btn" data-tab="concept">Concept</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                            <button class="tab-btn" data-tab="variations">Variations</button>
+                            <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <ul>
+                                <li>The process stops at the first "success."</li>
+                                <li>This is a classic application of the Geometric distribution.</li>
+                                <li>Success probability \( p = 0.4 \).</li>
+                            </ul>
+                        </div>
+                        <div class="tab-content" data-tab-content="asked">
+                            <h4>📝 What's Being Asked</h4>
+                            <p>The problem asks for the average (expected) number of trials needed to achieve the first
+                                success, given each trial is independent and has a 40% success rate.</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="concept">
+                            <h4>📚 Concepts Used</h4>
+                            <div class="concept-box">
+                                <h5>Geometric Distribution (Trials)</h5>
+                                <p>Models the number of trials \( X \) until the first success.</p>
+                                <p>PMF: \( P(X=x) = q^{x-1}p \) for \( x = 1, 2, \dots \)</p>
+                                <div class="formula-box">\( E[X] = 1/p \)</div>
+                            </div>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <div class="solution-step">
+                                <h5>Identify Parameters</h5>
+                                <p>Success probability \( p = 0.4 \).</p>
+                                <p>Failure probability \( q = 1 - 0.4 = 0.6 \).</p>
+                            </div>
+                            <div class="solution-step">
+                                <h5>Apply Expectation Formula</h5>
+                                <p>For trials until first success:</p>
+                                <p>\( E[X] = 1/p \)</p>
+                                <p>\( E[X] = 1/0.4 = 2.5 \).</p>
+                                <p>On average, the hunter will need 2.5 shots to hit the bird.</p>
+                            </div>
+                        </div>
+                        <div class="tab-content" data-tab-content="variations">
+                            <h4>🔄 Variations</h4>
+                            <ul>
+                                <li><strong>Number of Failures:</strong> If asked for the number of *failures* before
+                                    the first success, the mean would be \( E[Y] = E[X] - 1 = q/p = 0.6/0.4 = 1.5 \).
+                                </li>
+                                <li><strong>Probability Check:</strong> Probability that he hits it on the 3rd shot: \(
+                                    P(X=3) = (0.6)^2(0.4) = 0.144 \).</li>
+                            </ul>
+                        </div>
+                        <div class="tab-content" data-tab-content="exam">
+                            <h4>🎯 Exam Perspective</h4>
+                            <div class="exam-tip">Be very careful to check if the question defines \( X \) as the "total
+                                trials" or the "total failures." The formulas for mean and PMF differ by exactly 1
+                                trial. This is a favorite trick of examiners.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 12 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q12</span>
+                    <div class="question-text">
+                        <h3>Moment Generating Function (Exponential)</h3>
+                        <p>Derive the MGF of an exponential random variable with parameter \( \lambda \).</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="asked">What's Asked</button>
+                            <button class="tab-btn" data-tab="concept">Concept</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                            <button class="tab-btn" data-tab="variations">Variations</button>
+                            <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <ul>
+                                <li>Definition: \( M_X(t) = E[e^{tX}] \).</li>
+                                <li>Substitute the PDF: \( f(x) = \lambda e^{-\lambda x} \).</li>
+                                <li>Combine the exponents: \( e^{tx} \cdot e^{-\lambda x} = e^{(t-\lambda)x} \).</li>
+                            </ul>
+                        </div>
+                        <div class="tab-content" data-tab-content="asked">
+                            <h4>📝 What's Being Asked</h4>
+                            <p>Mathematically derive the Moment Generating Function (MGF) for the exponential
+                                distribution from first principles (integration).</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="concept">
+                            <h4>📚 Concepts Used</h4>
+                            <div class="concept-box">
+                                <h5>MGF Definition</h5>
+                                <div class="formula-box">\( M_X(t) = \int_{-\infty}^{\infty} e^{tx} f(x) dx \)</div>
+                            </div>
+                            <div class="concept-box">
+                                <h5>Convergence Condition</h5>
+                                <p>The MGF only exists if the expected value is finite. For exponential, this requires
+                                    the damping factor in the integral to be negative.</p>
+                            </div>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <div class="solution-step">
+                                <h5>Step 1: Setup the Integral</h5>
+                                <p>\( M_X(t) = \int_0^{\infty} e^{tx} \left( \lambda e^{-\lambda x} \right) dx \)</p>
+                                <p>\( M_X(t) = \lambda \int_0^{\infty} e^{(t-\lambda)x} dx \)</p>
+                            </div>
+                            <div class="solution-step">
+                                <h5>Step 2: Integration</h5>
+                                <p>This integral converges if and only if \( t < \lambda \).</p>
+                                        <p>\( M_X(t) = \lambda \left[ \frac{e^{(t-\lambda)x}}{t-\lambda}
+                                            \right]_0^{\infty} \)</p>
+                            </div>
+                            <div class="solution-step">
+                                <h5>Step 3: Evaluate Limits</h5>
+                                <p>Evaluated at \( \infty \): Since \( t-\lambda < 0 \), the term goes to 0.</p>
+                                        <p>Evaluated at \( 0 \): \( e^0 / (t-\lambda) = 1/(t-\lambda) \).</p>
+                                        <p>\( M_X(t) = \lambda \left[ 0 - \frac{1}{t-\lambda} \right] =
+                                            -\frac{\lambda}{t-\lambda} = \frac{\lambda}{\lambda - t} \).</p>
+                            </div>
+                        </div>
+                        <div class="tab-content" data-tab-content="variations">
+                            <h4>🔄 Variations</h4>
+                            <ul>
+                                <li><strong>Mean from MGF:</strong> \( E[X] = M'_X(0) = \frac{\lambda}{(\lambda-0)^2} =
+                                    1/\lambda \).</li>
+                                <li><strong>MGF of Gamma:</strong> A sum of \( k \) independent exponentials has MGF \(
+                                    \left( \frac{\lambda}{\lambda-t} \right)^k \).</li>
+                            </ul>
+                        </div>
+                        <div class="tab-content" data-tab-content="exam">
+                            <h4>🎯 Exam Perspective</h4>
+                            <div class="exam-tip">Always explicitly state "for \( t < \lambda \)" in your final answer.
+                                    Forgetting this domain condition can cost you 1-2 marks in a competitive exam or
+                                    formal proof.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUESTION 13 -->
+                <div class="question-module">
+                    <div class="question-header">
+                        <span class="question-number">Q13</span>
+                        <div class="question-text">
+                            <h3>Chebyshev's Lower Bound</h3>
+                            <p>Find a lower bound for \( P(|X-\mu| < 3\sigma) \) using Chebyshev's inequality.</p>
+                        </div>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="question-content">
+                        <div class="tabs-container">
+                            <nav class="tabs-nav">
+                                <button class="tab-btn active" data-tab="hints">Hints</button>
+                                <button class="tab-btn" data-tab="asked">What's Asked</button>
+                                <button class="tab-btn" data-tab="concept">Concept</button>
+                                <button class="tab-btn" data-tab="solution">Solution</button>
+                                <button class="tab-btn" data-tab="variations">Variations</button>
+                                <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                            </nav>
+                            <div class="tab-content active" data-tab-content="hints">
+                                <h4>💡 Hints</h4>
+                                <ul>
+                                    <li>Chebyshev's gives a bound on "tail" probabilities (outliers).</li>
+                                    <li>The question asks for the "inner" probability (complement).</li>
+                                    <li>Formula: \( P(|X-\mu| \ge k\sigma) \le 1/k^2 \).</li>
+                                </ul>
+                            </div>
+                            <div class="tab-content" data-tab-content="asked">
+                                <h4>📝 What's Being Asked</h4>
+                                <p>Regardless of the distribution, find the minimum probability that a random variable
+                                    falls within 3 standard deviations of its mean.</p>
+                            </div>
+                            <div class="tab-content" data-tab-content="concept">
+                                <h4>📚 Concepts Used</h4>
+                                <div class="concept-box">
+                                    <h5>Chebyshev's Inequality</h5>
+                                    <div class="formula-box">\( P(|X-\mu| \ge k\sigma) \le \frac{1}{k^2} \)</div>
+                                    <p>This holds for ANY random variable with finite mean and variance.</p>
+                                </div>
+                                <div class="concept-box">
+                                    <h5>Complement Rule</h5>
+                                    <div class="formula-box">\( P(|X-\mu| < k\sigma) \ge 1 - \frac{1}{k^2} \)</div>
+                                    </div>
+                                </div>
+                                <div class="tab-content" data-tab-content="solution">
+                                    <h4>✍️ Full Solution</h4>
+                                    <div class="solution-step">
+                                        <h5>Step 1: Identify k</h5>
+                                        <p>The question asks for the bound within \( 3\sigma \). So, \( k = 3 \).</p>
+                                    </div>
+                                    <div class="solution-step">
+                                        <h5>Step 2: Apply the inequality</h5>
+                                        <p>Lower bound = \( 1 - 1/k^2 \)</p>
+                                        <p>\( = 1 - 1/3^2 \)</p>
+                                        <p>\( = 1 - 1/9 = 8/9 \).</p>
+                                    </div>
+                                    <div class="solution-step">
+                                        <h5>Step 3: Final Result</h5>
+                                        <p>\( 8/9 \approx 0.8889 \).</p>
+                                        <p><strong>Conclusion: At least 88.89% of outcomes fall within 3 standard
+                                                deviations of the mean.</strong></p>
+                                    </div>
+                                </div>
+                                <div class="tab-content" data-tab-content="variations">
+                                    <h4>🔄 Variations</h4>
+                                    <ul>
+                                        <li><strong>Compare with Normal:</strong> For a Normal distribution, the
+                                            probability is ~99.7%. Chebyshev gives a much looser bound because it must
+                                            work for *any* distribution.</li>
+                                        <li><strong>Finding k:</strong> What value of k ensures at least 95% of data is
+                                            within \( k\sigma \)? \( 1 - 1/k^2 = 0.95 \implies 1/k^2 = 0.05 \implies k^2
+                                            = 20 \implies k \approx 4.47 \).</li>
+                                    </ul>
+                                </div>
+                                <div class="tab-content" data-tab-content="exam">
+                                    <h4>🎯 Exam Perspective</h4>
+                                    <div class="exam-tip">Chebyshev is a "distribution-free" result. If an exam question
+                                        asks for a bound and *doesn't* tell you the distribution (Normal, Poisson,
+                                        etc.), Chebyshev is almost certainly what you need.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="footer" style="margin-top: 4rem;">
+                    <p>Probability Portal</p>
+                    <a href="index.html" class="back-btn" style="margin-top: 1rem;">← Back to Portal</a>
+                </footer>
+            </div>
+            <script src="script.js"></script>
+</body>
+
+</html>

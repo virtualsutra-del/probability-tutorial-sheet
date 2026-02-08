@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Sheet 6 – Probability Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="tutorial-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Fira+Code&display=swap"
+        rel="stylesheet">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+
+<body>
+    <div class="scroll-progress"></div>
+    <div class="container tutorial-page">
+        <header class="tutorial-header">
+            <a href="index.html" class="back-btn">← Back to Portal</a>
+            <div class="tutorial-title-section">
+                <h1>Tutorial Sheet 6</h1>
+                <h2>Functions of Random Variables</h2>
+                <p class="tutorial-subtitle">14 Problems Solved</p>
+            </div>
+        </header>
+
+        <div class="note-box professor-note">
+            <div class="note-icon">👨‍🏫</div>
+            <div class="note-content">
+                <h3>Professor's Note</h3>
+                <p>Congratulations on reaching the final tutorial! This sheet covers advanced topics like
+                    <strong>Functions of Random Variables</strong>, <strong>Moment Generating Functions (MGFs)</strong>,
+                    and <strong>Inequalities</strong>. These tools are the backbone of statistical inference and
+                    reliability engineering.</p>
+            </div>
+        </div>
+
+        <div class="questions-list">
+            <!-- QUESTION 1 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q1</span>
+                    <div class="question-text">
+                        <h3>Transformation: Y = e^X</h3>
+                        <p>Find the PDF of \( e^X \) in terms of the PDF of \( X \). Specialize for \( X \sim U(0,1) \).
+                        </p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="concept">Concept</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Use the change of variables formula: \( f_Y(y) = f_X(g^{-1}(y)) \left| \frac{d}{dy}
+                                g^{-1}(y) \right| \).</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="concept">
+                            <h4>📚 Concepts Used</h4>
+                            <div class="formula-box">\[ f_Y(y) = f_X(x) \left| \frac{dx}{dy} \right| \]</div>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <p>Let \( Y = e^X \), so \( X = \ln Y \).</p>
+                            <p>The derivative is \( \frac{dx}{dy} = \frac{1}{y} \).</p>
+                            <p>\[ f_Y(y) = f_X(\ln y) \cdot \frac{1}{y} \]</p>
+                            <p><strong>Special Case: \( X \sim U(0,1) \)</strong></p>
+                            <p>\( f_X(x) = 1 \) for \( 0 < x < 1 \).</p>
+                                    <p>As \( x \) ranges from 0 to 1, \( y = e^x \) ranges from 1 to \( e \).</p>
+                                    <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                        <strong>\( f_Y(y) = 1/y \) for \( 1 < y < e \)</strong>
+                                    </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 2 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q2</span>
+                    <div class="question-text">
+                        <h3>Standard Uniform Transformations</h3>
+                        <p>If \( X \sim U(-1,1) \), find the PDF of \( Y = -\ln|X| \).</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>First find the distribution of \( W = |X| \). If \( X \) is uniform on \([-1,1]\), what
+                                is \( |X| \) uniform on?</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <p>1. Let \( W = |X| \). Since \( X \) is uniform on \([-1,1]\), its absolute value \( W \)
+                                is uniform on \([0,1]\). So \( f_W(w) = 1 \).</p>
+                            <p>2. Now \( Y = -\ln W \), so \( W = e^{-Y} \). The derivative is \( |-e^{-Y}| = e^{-Y} \).
+                            </p>
+                            <p>3. Transformation formula: \( f_Y(y) = f_W(e^{-y}) \cdot e^{-y} = 1 \cdot e^{-y} \).</p>
+                            <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                <strong>\( f_Y(y) = e^{-y} \) for \( y > 0 \). (Exponential distribution with
+                                    \(\lambda=1\)).</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 3 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q3</span>
+                    <div class="question-text">
+                        <h3>General Combination Proofs</h3>
+                        <p>Find the PDF of \( Z = X+Y, Z=X-Y, Z=XY, Z=X/Y \) in terms of PDFs of independent \( X, Y \).
+                        </p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="concept">Concept</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Use the method of convolution for sums and ratios.</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="concept">
+                            <h4>📚 Concepts Used</h4>
+                            <p>Independent random variables allow the joint PDF to be expressed as the product of
+                                marginals: \( f(x,y) = f_X(x)f_Y(y) \).</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <div class="solution-step">
+                                <h5>1. Sum: \( Z = X + Y \)</h5>
+                                <p>\[ f_Z(z) = \int_{-\infty}^{\infty} f_X(x)f_Y(z-x) \, dx \]</p>
+                            </div>
+                            <div class="solution-step">
+                                <h5>2. Difference: \( Z = X - Y \)</h5>
+                                <p>\[ f_Z(z) = \int_{-\infty}^{\infty} f_X(x)f_Y(x-z) \, dx \]</p>
+                            </div>
+                            <div class="solution-step">
+                                <h5>3. Product: \( Z = XY \)</h5>
+                                <p>\[ f_Z(z) = \int_{-\infty}^{\infty} f_X(x)f_Y(z/x) \frac{1}{|x|} \, dx \]</p>
+                            </div>
+                            <div class="solution-step">
+                                <h5>4. Ratio: \( Z = X/Y \)</h5>
+                                <p>\[ f_Z(z) = \int_{-\infty}^{\infty} f_X(zy)f_Y(y) |y| \, dy \]</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 4 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q4</span>
+                    <div class="question-text">
+                        <h3>MGF Linear Properties</h3>
+                        <p>Prove: (a) \( M_{aX}(t) = M_X(at) \), (b) \( M_{X+a}(t) = e^{at}M_X(t) \).</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Start from the definition \( M_X(t) = E[e^{tX}] \) and apply properties of expectation.
+                            </p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <p><strong>Proof (a):</strong></p>
+                            <p>\[ M_{aX}(t) = E[e^{t(aX)}] = E[e^{(at)X}] = M_X(at) \]</p>
+                            <p><strong>Proof (b):</strong></p>
+                            <p>\[ M_{X+a}(t) = E[e^{t(X+a)}] = E[e^{tX} \cdot e^{at}] \]</p>
+                            <p>Since \( e^{at} \) is constant w.r.t expectation:</p>
+                            <p>\[ = e^{at} E[e^{tX}] = e^{at} M_X(t) \]</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 5 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q5</span>
+                    <div class="question-text">
+                        <h3>Covariance for Sum PDF</h3>
+                        <p>Find \( Cov(X,Y) \) for \( f(x,y) = x+y, 0 < x,y < 1 \).</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Calculate \( E[X], E[Y], E[XY] \) using double integration.</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <p>1. \( E[X] = \int_0^1 \int_0^1 x(x+y) \, dx \, dy = 7/12 \). By symmetry, \( E[Y] = 7/12
+                                \).</p>
+                            <p>2. \( E[XY] = \int_0^1 \int_0^1 xy(x+y) \, dx \, dy = \int_0^1 (y/3 + y^2/2) \, dy = 1/3
+                                \).</p>
+                            <p>3. \( Cov(X,Y) = 1/3 - (7/12)^2 = 48/144 - 49/144 = -1/144 \).</p>
+                            <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                <strong>Answer: -1/144 \(\approx -0.0069\)</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 6 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q6</span>
+                    <div class="question-text">
+                        <h3>Expectation of Product</h3>
+                        <p>X and Y are independent with \( g(x) = 8/x^3, x > 2 \) and \( h(y) = 2y, 0 < y < 1 \). Find
+                                \( E[XY] \).</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="concept">Concept</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>For independent variables, \( E[XY] = E[X]E[Y] \).</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="concept">
+                            <h4>📚 Concepts Used</h4>
+                            <p>Expected value of an absolute product: \( E[XY] = \iint xy f(x,y) \, dx \, dy \).</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <h4>✍️ Full Solution</h4>
+                            <p>\[ E[X] = \int_2^\infty x \cdot \frac{8}{x^3} \, dx = [-8/x]_2^\infty = 4 \]</p>
+                            <p>\[ E[Y] = \int_0^1 y \cdot 2y \, dy = [2y^3/3]_0^1 = 2/3 \]</p>
+                            <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                <strong>\( E[XY] = 4 \times 2/3 = 8/3 \)</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 7 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q7</span>
+                    <div class="question-text">
+                        <h3>Red and Green Dice</h3>
+                        <p>Red die (X) and Green die (Y) are tossed. Find \( E[X+Y], E[X-Y], E[XY] \).</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Each die has \( E[X] = 3.5 \).</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <ul>
+                                <li>\( E[X+Y] = 3.5 + 3.5 = 7.0 \)</li>
+                                <li>\( E[X-Y] = 3.5 - 3.5 = 0.0 \)</li>
+                                <li>\( E[XY] = 3.5 \times 3.5 = 12.25 \)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 8 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q8</span>
+                    <div class="question-text">
+                        <h3>MGF of Discrete Uniform</h3>
+                        <p>Find the Moment Generating Function for \( X \sim \{1, 2, \dots, k\} \) with \( P(x) = 1/k
+                            \).</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>This is a finite geometric series with common ratio \( e^t \).</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <p>\[ M_X(t) = \frac{1}{k} \sum_{x=1}^k e^{tx} \]</p>
+                            <p>Using the geometric series formula \( \sum ar^{n-1} = \frac{a(1-r^n)}{1-r} \):</p>
+                            <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                <strong>\( M_X(t) = \frac{e^t(1 - e^{kt})}{k(1 - e^t)} \)</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 9 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q9</span>
+                    <div class="question-text">
+                        <h3>MGF of Geometric Distribution</h3>
+                        <p>Find MGF of geometric distribution \( pq^{x-1} \). Use it to find mean and variance.</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                            <button class="tab-btn" data-tab="exam">Exam Tips</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Infinite geometric series sum: \( S = \frac{a}{1-r} \).</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <p>\[ M_X(t) = \sum_{x=1}^\infty e^{tx} pq^{x-1} = p e^t \sum_{x=1}^\infty (qe^t)^{x-1} =
+                                \frac{pe^t}{1-qe^t} \]</p>
+                            <p>Differentiating at \( t=0 \):</p>
+                            <ul>
+                                <li>\( E[X] = M'(0) = 1/p \)</li>
+                                <li>\( E[X^2] = M''(0) = \frac{1+q}{p^2} \)</li>
+                                <li><strong>\( Var(X) = q/p^2 \)</strong></li>
+                            </ul>
+                        </div>
+                        <div class="tab-content" data-tab-content="exam">
+                            <h4>🎯 Exam Perspective</h4>
+                            <div class="exam-tip">Show the infinite series step clearly. Leaving the MGF as a fraction
+                                is standard.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 10 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q10</span>
+                    <div class="question-text">
+                        <h3>MGF of Poisson Distribution</h3>
+                        <p>Find MGF and calculate mean/variance for \( P(x) = \frac{e^{-\lambda}\lambda^x}{x!} \).</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Use the series definition: \( e^u = \sum \frac{u^x}{x!} \).</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <p>\[ M_X(t) = \sum e^{tx} \frac{e^{-\lambda}\lambda^x}{x!} = e^{-\lambda} \sum
+                                \frac{(\lambda e^t)^x}{x!} = e^{\lambda(e^t - 1)} \]</p>
+                            <p>Derivative properties:</p>
+                            <ul>
+                                <li>\( M'(t) = \lambda e^t e^{\lambda(e^t-1)} \implies E[X] = \lambda \)</li>
+                                <li>\( M''(0) = \lambda + \lambda^2 \implies Var(X) = \lambda \)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 11 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q11</span>
+                    <div class="question-text">
+                        <h3>Markov Inequality Bound</h3>
+                        <p>If average life span is 75 years, find the upper bound on the probability of living to 110.
+                        </p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="concept">Concept</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Markov's inequality only requires the mean.</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="concept">
+                            <h4>📚 Concepts Used</h4>
+                            <div class="formula-box">\[ P(X \ge a) \le \frac{E[X]}{a} \]</div>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <p>\[ P(X \ge 110) \le \frac{75}{110} = \frac{15}{22} \approx 0.68 \]</p>
+                            <div class="formula-box" style="background: #fcdcdc; border-color: #ef8686;">
+                                <strong>Note: Markov bounds are often quite "loose" but provide a absolute
+                                    maximum.</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 12 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q12</span>
+                    <div class="question-text">
+                        <h3>Chebyshev Inequality Bound</h3>
+                        <p>Previous problem, but with SD = 5 years. Find the Chebyshev bound for living to 110.</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Calculate how many standard deviations (\( k \)) 110 is away from the mean 75.</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <p>Difference \( \epsilon = 110 - 75 = 35 \).</p>
+                            <p>\( k = \epsilon/\sigma = 35/5 = 7 \).</p>
+                            <p>\[ P(|X-75| \ge 35) \le \frac{1}{k^2} = \frac{1}{49} \approx 0.0204 \]</p>
+                            <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                <strong>Answer: 0.02 (2%). Much tighter than Markov!</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 13 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q13</span>
+                    <div class="question-text">
+                        <h3>Moments Relationship</h3>
+                        <p>Relate central moments \( c_n \) and raw moments \( \mu_k \).</p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Use the binomial expansion of \( (X - \mu)^n \).</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <p>\[ c_n = E[(X-\mu)^n] = E\left[ \sum_{k=0}^n \binom{n}{k} X^k (-\mu)^{n-k} \right] \]</p>
+                            <p>By linearity of expectation:</p>
+                            <div class="formula-box">\[ c_n = \sum_{k=0}^n \binom{n}{k} \mu'_k (-\mu)^{n-k} \]</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 14 -->
+            <div class="question-module">
+                <div class="question-header">
+                    <span class="question-number">Q14</span>
+                    <div class="question-text">
+                        <h3>Power Dissipation Distribution</h3>
+                        <p>\( W = I^2 R \). \( f(i) = 6i(1-i) \), \( g(r) = 2r \). Find the distribution for Power W.
+                        </p>
+                    </div>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="question-content">
+                    <div class="tabs-container">
+                        <nav class="tabs-nav">
+                            <button class="tab-btn active" data-tab="hints">Hints</button>
+                            <button class="tab-btn" data-tab="solution">Solution</button>
+                        </nav>
+                        <div class="tab-content active" data-tab-content="hints">
+                            <h4>💡 Hints</h4>
+                            <p>Step 1: Find PDF of \( U = I^2 \). Step 2: Use product formula for \( W = UR \).</p>
+                        </div>
+                        <div class="tab-content" data-tab-content="solution">
+                            <p>1. PDF of \( U=I^2 \): \( f_U(u) = 3(1-\sqrt{u}) \) for \( 0 < u < 1 \).</p>
+                                    <p>2. Joint Product Distribution integral:</p>
+                                    <p>\[ f_W(w) = \int_w^1 \frac{6w(1-\sqrt{u})}{u^2} \, du \]</p>
+                                    <p>3. Integration leads to:</p>
+                                    <div class="formula-box" style="background: #dcfce7; border-color: #86efac;">
+                                        <strong>\( f_W(w) = 6w + 6 - 12\sqrt{w} \) for \( 0 < w < 1 \).</strong>
+                                    </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer" style="margin-top: 4rem;">
+            <p>Probability Portal – Mathematics-I (CDA101)</p>
+            <p class="footer-note">Final Tutorial Sheet 6 – Completed Successfully</p>
+            <a href="index.html" class="back-btn" style="margin-top: 1rem;">← Back to Portal</a>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
